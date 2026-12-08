@@ -20,6 +20,12 @@ sellers around Mumbai.
 Every product card shows the **seller name**, the **seller's distance from
 Mumbai** and the **delivery date and time**.
 
+## Building the real product
+
+Step-by-step prompts for turning this prototype into a launched app (backend,
+payments, seller and driver apps, admin panel, store release) are in
+[`docs/build-prompts.md`](docs/build-prompts.md).
+
 ## Mock data
 
 `lib/data/catalog.dart` holds about 35 products. Seller, distance (2–50 km) and
