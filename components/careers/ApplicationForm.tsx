@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useEffect, useRef, type FormEvent } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import { FormField } from "@/components/forms/FormField";
 import { submitApplication, type ApplicationFormState } from "@/app/careers/actions";
 import { cx } from "@/lib/cx";
@@ -38,17 +38,39 @@ export function ApplicationForm() {
     initialState
   );
   const formRef = useRef<HTMLFormElement>(null);
+  const [readError, setReadError] = useState("");
 
   // React resets a form after every action, which would wipe the
   // applicant's answers and CV when sending fails. Submitting through a
   // transition skips that reset, so the form is only cleared once the
   // application is received, as in the contact form.
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (pending) return;
+    setReadError("");
     const formData = new FormData(event.currentTarget);
+
+    // Send an in-memory copy of the CV. A file the browser can't read (kept
+    // only in OneDrive, Google Drive or iCloud, or edited after it was
+    // chosen) otherwise fails the whole request before it reaches the
+    // server, and the applicant only hears "couldn't confirm".
+    const cv = formData.get("cv");
+    if (cv instanceof File && cv.name !== "") {
+      try {
+        const bytes = await cv.arrayBuffer();
+        if (bytes.byteLength === 0) throw new Error("Empty file");
+        formData.set("cv", new File([bytes], cv.name, { type: cv.type }));
+      } catch {
+        setReadError(
+          "We couldn't open your CV file. If it's saved in OneDrive, Google Drive or iCloud, download it to your device first, then choose it again."
+        );
+        return;
+      }
+    }
+
     startTransition(() => formAction(formData));
   };
+  const feedback: ApplicationFormState = readError ? { status: "error", message: readError } : state;
 
   useEffect(() => {
     if (state.status === "success") formRef.current?.reset();
@@ -98,15 +120,15 @@ export function ApplicationForm() {
           {pending ? "Sending…" : "Submit application"}
         </button>
 
-        {state.message && (
+        {feedback.message && (
           <p
             aria-live="polite"
             className={cx(
               "text-sm",
-              state.status === "error" ? "text-bronze" : "text-ink-soft"
+              feedback.status === "error" ? "text-bronze" : "text-ink-soft"
             )}
           >
-            {state.message}
+            {feedback.message}
           </p>
         )}
       </div>
