@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { FinalCta } from "@/components/home/FinalCta";
-import { Reveal } from "@/components/ui/Reveal";
-import { RevealText } from "@/components/ui/RevealText";
 import { Photo } from "@/components/ui/Photo";
 import { Statistics } from "@/components/home/Statistics";
-import { COMPANY_STATEMENT, COMPANY_STORY } from "@/content/company";
+import { COMPANY_STORY } from "@/content/company";
 import { getPhoto } from "@/content/projects";
 import { TEAM } from "@/content/team";
+import { SplitWords } from "@/components/motion/SplitWords";
 
 const DESCRIPTION =
-  "KMD Interiors Pvt. Ltd. is a Mumbai-based design and artistry contracting firm with over 11 years of experience, specialising in interior craftsmanship for turnkey projects.";
+  "KMD Interiors Pvt. Ltd. is a Mumbai interior contracting firm with its own 14,000 sq ft factory, delivering luxury residences, offices and hospitality interiors for over 11 years.";
 
 export const metadata: Metadata = {
   title: "About",
@@ -17,14 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About | KMD Interiors Pvt. Ltd.",
     description: DESCRIPTION,
-    images: [
-      {
-        url: "/projects/residence-passages.webp",
-        width: 1072,
-        height: 566,
-        alt: "Residence entrance passages finished in fluted timber, backlit onyx and etched glass",
-      },
-    ],
+    images: [{ url: "/projects/residence-passages.webp", width: 1072, height: 566, alt: "Residence entrance passages finished in fluted timber, backlit onyx and etched glass" }],
   },
 };
 
@@ -33,78 +26,51 @@ const STORY_PHOTO = getPhoto("residence-passages");
 export default function AboutPage() {
   return (
     <>
-      <section
-        aria-labelledby="about-heading"
-        className="bg-ivory pb-16 pt-32 md:pt-40 lg:pb-24"
-      >
-        <div className="wrapper flex flex-col gap-8">
-          <span className="eyebrow">The studio / Design & craft</span>
-          <RevealText
-            id="about-heading"
-            as="h1"
-            trigger="mount"
-            lines={["Eleven years of craft.", "One team that sees it through."]}
-            className="max-w-4xl font-serif text-hero leading-[0.95] text-charcoal"
-          />
-          <p className="text-measure text-lg text-charcoal-soft">
-            {COMPANY_STATEMENT}
-          </p>
-        </div>
+      <section aria-labelledby="about-heading" className="wrapper page-head">
+        <h1 id="about-heading" className="display max-w-5xl" data-reveal="words-load"><SplitWords text="For over 11 years, our team has designed, made and fitted luxury interiors across India." /></h1>
+        <p className="lede" data-reveal="fade">KMD Interior works from an office, a factory and an experience centre in Mumbai, with its own craftsmen, supervisors, project managers and associated designers.</p>
       </section>
 
-      <section className="bg-ivory pb-section-md lg:pb-section-lg">
-        <div className="wrapper flex flex-col gap-12">
-          <Reveal variant="image"><Photo
-            photo={STORY_PHOTO}
-            sizes="(min-width: 1280px) 1200px, 100vw"
-            natural
-            className="w-full"
-          /></Reveal>
-          <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
-            <span className="eyebrow lg:pt-2">Who We Are</span>
-            <div className="flex flex-col gap-5 text-measure text-lg text-charcoal-soft">
-              {COMPANY_STORY.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="team-heading"
-        className="bg-offwhite py-section-md lg:py-section-lg"
-      >
-        <div className="wrapper flex flex-col gap-16">
-          <div className="flex flex-col gap-5">
-            <span className="eyebrow">Our Team</span>
-            <h2
-              id="team-heading"
-              className="max-w-3xl font-serif text-display leading-[1.05] text-charcoal"
-            >
-              The people behind the work.
-            </h2>
-          </div>
-
-          <div className="flex flex-col border-t border-beige">
-            {TEAM.map((member) => (
-              <div
-                key={member.name}
-                className="flex flex-col gap-2 border-b border-beige py-8 sm:flex-row sm:items-baseline sm:gap-10 lg:py-10"
-              >
-                <span className="eyebrow sm:w-64 sm:shrink-0">
-                  {member.role}
-                </span>
-                <h3 className="font-serif text-2xl text-charcoal lg:text-3xl">
-                  {member.name}
-                </h3>
-              </div>
-            ))}
+      <section className="wrapper pb-[var(--space-section)]" aria-labelledby="story-heading">
+        <figure>
+          <Photo photo={STORY_PHOTO} sizes="(min-width: 1500px) 1344px, calc(100vw - 48px)" natural className="w-full" />
+          <figcaption className="note mt-3">{STORY_PHOTO.caption}</figcaption>
+        </figure>
+        <div className="section-head mt-16 !items-start">
+          <h2 id="story-heading" className="heading" data-reveal="words"><SplitWords text="Carpentry is where the firm began, and it is still the craft at the centre of every project." /></h2>
+          <div className="body-copy">
+            {COMPANY_STORY.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
         </div>
       </section>
 
       <Statistics />
+
+      {/* Portrait and message from the 2026 company profile (page 79), quoted as written. */}
+      <section aria-labelledby="md-heading" className="wrapper section border-t border-rule">
+        <div className="quote-grid">
+          <Image src="/brand/manish-suthar.webp" width={960} height={960} alt="Manish Suthar, Managing Director and CEO of KMD Interiors, seated at his desk" sizes="(min-width: 768px) 30vw, 70vw" className="w-full max-w-sm" />
+          <figure data-reveal="fade">
+            <h2 id="md-heading" className="sr-only">A message from our managing director</h2>
+            <blockquote>
+              <p>“Earning the respect and support of our clients has been a lifelong endeavour. Our team is dedicated to superior workmanship that fulfils every client’s vision. We look forward to being associated with you.”</p>
+            </blockquote>
+            <figcaption className="note">Manish Suthar, Managing Director and CEO</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="team-heading" className="wrapper section border-t border-rule">
+        <h2 id="team-heading" className="heading mb-12" data-reveal="words"><SplitWords text="Three people lead our design, projects and the company as a whole." /></h2>
+        <ul className="sector-list">
+          {TEAM.map((member) => (
+            <li key={member.name}>
+              <h3 className="subheading">{member.name}</h3>
+              <p className="body-copy">{member.role}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <FinalCta />
     </>

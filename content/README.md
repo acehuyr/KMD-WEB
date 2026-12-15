@@ -19,11 +19,11 @@ human decision are all in [`../MIGRATION-NOTES.md`](../MIGRATION-NOTES.md).
 | File | Exports | Status |
 |---|---|---|
 | `company.ts` | `COMPANY_STORY`, `COMPANY_STORY_SHORT`, `COMPANY_STATS`, `COMPANY_QUOTE`, `COMPANY_TAGLINE`, `COMPANY_STATEMENT`, `COMPANY_PROMISE`, `COMPANY_FOOTER_NOTE` | Real — migrated from the live About/Home pages |
-| `projects.ts` | `GALLERY`, `FEATURED_GALLERY` | 9 real photographs. A gallery, not named projects — see below |
+| `projects.ts` | `GALLERY`, `GALLERY_CATEGORIES`, `getPhoto()` | 46 photographs in six categories (website + 2026 company profile). A gallery, not named projects — see below |
 | `case-studies.ts` | `CASE_STUDIES`, `getCaseStudy()` | Empty — no real project details exist to publish |
 | `services.ts` | `SERVICES` | Real — KMD's actual three services |
-| `expertise.ts` | `CAPABILITIES`, `SECTORS` | Real — all 11 capabilities, 4 sectors |
-| `process.ts` | `PROCESS` | Real — KMD's actual four stages |
+| `expertise.ts` | `SECTORS` | Real — the 6 sectors from the profile |
+| `process.ts` | `PROCESS` | Real — the 6 stages from the profile |
 | `team.ts` | `TEAM` | Real — 3 entries, names and roles as published |
 | `testimonials.ts` | `TESTIMONIALS` | Real — 4 published quotes |
 | `clients.ts` | `CLIENTS` | Empty on purpose — the live site's logos are theme demo assets |
@@ -41,11 +41,13 @@ matches the exported type.
 
 - **Add a photograph to the gallery** — drop the file in
   `public/projects/` and add an entry to `GALLERY` in `projects.ts`
-  (`id`, `src`, `alt`, `caption`, `width`, `height`). To control how big
-  it runs on the projects page, add a matching `id` to the `LAYOUT` map in
-  `components/projects/PhotoGallery.tsx`; without one it falls back to a
-  half-width frame.
-- **Change which photos lead the homepage** — edit `FEATURED_GALLERY`.
+  (`id`, `src`, `alt`, `caption`, `category`, `width`, `height`),
+  placed inside its category's block. The projects page shows every
+  photograph in the same 4:3 frame, three to a row, in `GALLERY` order,
+  so place it next to photographs of a similar brightness and warmth.
+- **Change which photos appear on the homepage** — each section names its
+  photographs by id via `getPhoto()` (e.g. the `work` list in
+  `components/home/FeaturedProjects.tsx`, `REEL` in `GalleryReel.tsx`).
 - **Update the company story or the stats** — edit `company.ts`. The
   story feeds the About page and homepage; the stats feed both.
 - **Update a service, capability, sector or process stage** — edit

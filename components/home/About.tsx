@@ -1,24 +1,25 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { Photo } from "@/components/ui/Photo";
-import { Reveal } from "@/components/ui/Reveal";
 import { getPhoto } from "@/content/projects";
-import { StudioStatement } from "@/components/home/StudioStatement";
-import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
+import { SplitWords } from "@/components/motion/SplitWords";
+
+const PHOTO = getPhoto("oak-veneer-flush-shutters");
 
 export function About() {
   return (
-    <section id="studio" className="studio-section wrapper" aria-labelledby="studio-heading">
-      <div className="section-index"><span className="eyebrow">01 / The studio</span><span className="micro-label">Designed with intent. Made with care.</span></div>
-      <StudioStatement />
-      <div className="studio-bottom">
-        <Reveal className="studio-detail" variant="image"><Photo photo={getPhoto("corridor-fitted-joinery")} natural sizes="(min-width: 768px) 25vw, 70vw" /><span className="micro-label">Craft, in every corner.</span></Reveal>
-        <Reveal className="studio-copy" delay={0.12}>
-          <p>We are KMD Interiors Pvt. Ltd., a Mumbai-based design and artistry contracting firm. We bring spaces to life through considered design, honest materials and a deep-rooted love for making.</p>
-          <p>From the first sketch to the final finish, our designers and craftspeople work as one. Over 11 years of experience. One thoughtful, seamless journey.</p>
-          <Link href="/about" className="text-link">A little more about us <ArrowUpRight size={18} /></Link>
-        </Reveal>
-        <div className="studio-aside"><span className="studio-number"><AnimatedCounter value={11} duration={1900} /><sup>+</sup></span><span className="micro-label">Years of<br />considered craft</span></div>
+    <section id="studio" className="wrapper section border-t border-rule" aria-labelledby="studio-heading">
+      <h2 id="studio-heading" className="heading max-w-5xl" data-reveal="words"><SplitWords text="Our craftsmen, supervisors and project managers work from one office, factory and experience centre in Mumbai." /></h2>
+      <div className="studio-grid">
+        <figure className="studio-photo">
+          <Photo photo={PHOTO} natural sizes="(min-width: 768px) 30vw, 340px" />
+          <figcaption className="note">{PHOTO.caption}</figcaption>
+        </figure>
+        <div className="studio-copy body-copy" data-reveal="fade">
+          <p>We work on premium residences, high-end office fit-outs and hospitality interiors, along with clubhouses, sales lounges and show flats in cities across India.</p>
+          <p>Because we own our factory and know special finishes well, we can build what a designer has drawn, including custom-made furniture.</p>
+          <p>In over 11 years we have delivered more than 100 projects for over 50 clients, with more than 200 craftsmen of our own.</p>
+          <Link href="/about" className="text-link">Read more about the studio</Link>
+        </div>
       </div>
     </section>
   );

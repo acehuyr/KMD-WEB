@@ -1,12 +1,20 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { MaskedLines } from "@/components/ui/MaskedLines";
-import { Reveal } from "@/components/ui/Reveal";
+import { SITE_CONTACT } from "@/content/contact";
+import { SplitWords } from "@/components/motion/SplitWords";
 
 export function FinalCta() {
-  return <section className="contact-invitation" aria-labelledby="final-cta-heading"><div className="wrapper">
-    <span className="eyebrow">Your next chapter</span>
-    <Link href="/contact" className="invitation-link"><h2 id="final-cta-heading"><MaskedLines lines={["Let’s make", <em key="em">room for you.</em>]} /></h2><Reveal className="shrink-0" delay={0.35}><span className="invitation-arrow" data-magnetic><ArrowUpRight strokeWidth={1} /></span></Reveal></Link>
-    <div className="invitation-bottom"><p>A new home. A fresh perspective. A space that feels like you.</p><Link href="/contact" className="text-link">Start a conversation <ArrowUpRight size={18} /></Link></div>
-  </div></section>;
+  return (
+    <section className="closing wrapper section" aria-labelledby="final-cta-heading">
+      <div className="closing-inner">
+        <h2 id="final-cta-heading" className="heading" data-reveal="words"><SplitWords text="Share your drawings, scope and target schedule, and we will come back with a plan." /></h2>
+        <div data-reveal="fade">
+          <p className="body-copy">We take on projects in India and abroad. You can call us, email us or send the enquiry form.</p>
+          <div className="hero-actions">
+            <Link href="/contact" className="button">Start a project</Link>
+            <a href={`tel:${SITE_CONTACT.phoneTel}`} className="button-outline">Call {SITE_CONTACT.phoneDisplay}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

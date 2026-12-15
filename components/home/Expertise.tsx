@@ -1,12 +1,20 @@
 import { SECTORS } from "@/content/expertise";
-import { MaskedLines } from "@/components/ui/MaskedLines";
-import { Reveal } from "@/components/ui/Reveal";
+import { SplitWords } from "@/components/motion/SplitWords";
 
 export function Expertise() {
-  return <section id="expertise" className="expertise-compact wrapper" aria-labelledby="expertise-heading">
-    <div className="section-index"><span className="eyebrow">06 / Our expertise</span><span className="micro-label">Thoughtful design, wherever life happens</span></div>
-    <div className="expertise-layout"><h2 id="expertise-heading" className="editorial-heading"><MaskedLines lines={["A sense of", <em key="em">place.</em>]} /></h2>
-      <div className="expertise-list">{SECTORS.map((sector, index) => <Reveal key={sector.index} delay={index * .06}><h3>{sector.title}</h3><p>{sector.description}</p></Reveal>)}</div>
-    </div>
-  </section>;
+  return (
+    <section id="expertise" className="wrapper section" aria-labelledby="expertise-heading">
+      <div className="section-head">
+        <h2 id="expertise-heading" className="heading" data-reveal="words"><SplitWords text="We work on homes, offices and hotels, and on the spaces developers use to sell homes." /></h2>
+      </div>
+      <ul className="sector-list">
+        {SECTORS.map((sector) => (
+          <li key={sector.title}>
+            <h3 className="subheading">{sector.title}</h3>
+            <p className="body-copy">{sector.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }

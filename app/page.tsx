@@ -1,24 +1,19 @@
 import { About } from "@/components/home/About";
-import { CapabilityMarquee } from "@/components/home/CapabilityMarquee";
 import { Clients } from "@/components/home/Clients";
 import { Expertise } from "@/components/home/Expertise";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { FinalCta } from "@/components/home/FinalCta";
-import { GalleryReel } from "@/components/home/GalleryReel";
-import { HeroSplit as Hero } from "@/components/home/HeroSplit";
+import { Hero } from "@/components/home/Hero";
 import { Philosophy } from "@/components/home/Philosophy";
+import { PhotoBoard } from "@/components/home/PhotoBoard";
 import { Process } from "@/components/home/Process";
 import { Services } from "@/components/home/Services";
 import { Testimonials } from "@/components/home/Testimonials";
 
 /**
- * Full homepage. Contact section is built separately.
- *
- * `Transformations` (the before/after slider) is deliberately not
- * included: KMD publishes no before/after photography, so the section
- * could only render a "content needed" panel on a live page. The
- * component and its slider are kept in the codebase, ready to drop back
- * in here once real pairs exist — see components/home/Transformations.tsx.
+ * The homepage. Each screen draws its photographs from one tone family:
+ * the hero from stone and brass, Selected work from warm timber, the photo
+ * board from daylight and white marble. No photograph appears twice.
  */
 export default function Home() {
   return (
@@ -26,12 +21,11 @@ export default function Home() {
       <Hero />
       <About />
       <FeaturedProjects />
-      <GalleryReel />
+      <PhotoBoard />
       <Services />
       <Process />
       <Philosophy />
       <Expertise />
-      <CapabilityMarquee />
       <Clients />
       <Testimonials />
       <FinalCta />

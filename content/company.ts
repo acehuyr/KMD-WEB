@@ -55,17 +55,13 @@ export type CompanyStat = {
 };
 
 /**
- * Counter figures published on the live site's Home and About pages.
- *
- * The live site also runs an "86+ Awards Win" counter. It is deliberately
- * NOT included here: no award is named anywhere on the site, and the
- * surrounding page is full of unmodified WordPress-theme demo content, so
- * the figure cannot be treated as verified. Add it back only once the
- * awards themselves can be named. See MIGRATION-NOTES.md.
+ * Figures from KMD's 2026 company profile (page 2), supplied by the client.
+ * They replace the older live-site counters (200+ projects, 80+ clients,
+ * 60+ team members), which the profile contradicts.
  */
 export const COMPANY_STATS: CompanyStat[] = [
-  { value: 11, suffix: "+", label: "Years of Experience" },
-  { value: 200, suffix: "+", label: "Successful Projects" },
-  { value: 80, suffix: "+", label: "Satisfied Clients" },
-  { value: 60, suffix: "+", label: "Team Members" },
+  { value: 11, suffix: "+", label: "years of experience" },
+  { value: 100, suffix: "+", label: "projects delivered" },
+  { value: 200, suffix: "+", label: "craftsmen of our own" },
+  { value: 50, suffix: "+", label: "clients" },
 ];

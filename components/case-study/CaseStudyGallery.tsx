@@ -18,13 +18,13 @@ export function CaseStudyGallery({ blocks }: { blocks: GalleryBlock[] }) {
               <figure key={block.id} className="flex flex-col gap-3">
                 <div className="aspect-[16/9]">
                   <PhotoPlaceholder
-                    tone="light"
+                   
                     label={block.photoLabel}
                     className="h-full w-full"
                   />
                 </div>
                 {block.caption && (
-                  <figcaption className="text-sm text-charcoal-soft">
+                  <figcaption className="note">
                     {block.caption}
                   </figcaption>
                 )}
@@ -37,13 +37,13 @@ export function CaseStudyGallery({ blocks }: { blocks: GalleryBlock[] }) {
                 <figure className="flex flex-col gap-3">
                   <div className="aspect-[4/5]">
                     <PhotoPlaceholder
-                      tone="light"
+                     
                       label={block.photoLabelA}
                       className="h-full w-full"
                     />
                   </div>
                   {block.captionA && (
-                    <figcaption className="text-sm text-charcoal-soft">
+                    <figcaption className="note">
                       {block.captionA}
                     </figcaption>
                   )}
@@ -51,13 +51,13 @@ export function CaseStudyGallery({ blocks }: { blocks: GalleryBlock[] }) {
                 <figure className="flex flex-col gap-3">
                   <div className="aspect-[4/5]">
                     <PhotoPlaceholder
-                      tone="light"
+                     
                       label={block.photoLabelB}
                       className="h-full w-full"
                     />
                   </div>
                   {block.captionB && (
-                    <figcaption className="text-sm text-charcoal-soft">
+                    <figcaption className="note">
                       {block.captionB}
                     </figcaption>
                   )}
@@ -73,13 +73,13 @@ export function CaseStudyGallery({ blocks }: { blocks: GalleryBlock[] }) {
               >
                 <div className="aspect-[4/5]">
                   <PhotoPlaceholder
-                    tone="light"
+                   
                     label={block.photoLabel}
                     className="h-full w-full"
                   />
                 </div>
                 {block.caption && (
-                  <figcaption className="text-center text-sm text-charcoal-soft">
+                  <figcaption className="note text-center">
                     {block.caption}
                   </figcaption>
                 )}

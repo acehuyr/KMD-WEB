@@ -1,124 +1,63 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import { RevealText } from "@/components/ui/RevealText";
-import { PhotoPlaceholder } from "@/components/ui/PhotoPlaceholder";
+import { Photo } from "@/components/ui/Photo";
+import { getPhoto } from "@/content/projects";
+import { SplitWords } from "@/components/motion/SplitWords";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+// Three views of one stone-and-brass apartment: the only 2048px sources,
+// and one tone family, so the crossfade never jumps between moods.
+const SLIDES = ["lounge-brass-chandelier", "living-room-marble-credenza", "living-room-evening"].map(getPhoto);
+const INTERVAL_MS = 6000;
 
+/**
+ * The photographs change on their own every six seconds with a crossfade.
+ * Rotation stops only while the tab is hidden. The pause link is there
+ * because WCAG 2.2.2 requires a way to stop content that moves by itself.
+ */
 export function Hero() {
-  const prefersReducedMotion = useReducedMotion();
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    const onVisibility = () => setHidden(document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  useEffect(() => {
+    if (paused || hidden) return;
+    const timer = window.setTimeout(() => setActive((current) => (current + 1) % SLIDES.length), INTERVAL_MS);
+    return () => window.clearTimeout(timer);
+  }, [active, paused, hidden]);
 
   return (
-    <section className="relative flex min-h-dvh flex-col justify-end overflow-hidden bg-charcoal text-ivory">
-      {/* Background layer — real hero photography/video goes here.
-          Kept as an explicit placeholder rather than stock imagery. */}
-      <div className="absolute inset-0">
-        <motion.div
-          className="h-full w-full"
-          initial={{ scale: 1 }}
-          animate={{ scale: prefersReducedMotion ? 1 : 1.06 }}
-          transition={{ duration: 20, ease: "linear" }}
-        >
-          <PhotoPlaceholder
-            tone="dark"
-            label="cinematic hero — finished interior / carpentry detail (full-bleed)"
-            className="h-full w-full"
-          />
-        </motion.div>
-        {/* Functional legibility scrim for text over imagery — not a
-            decorative gradient. Single hue (charcoal), not a "glow". */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/55 to-charcoal/10"
-        />
+    <section className="wrapper" aria-labelledby="hero-heading">
+      <div className="hero-top">
+        <h1 id="hero-heading" className="display" data-reveal="words-load"><SplitWords text="We design, make and finish luxury interiors from our own factory in Mumbai." /></h1>
+        <div data-reveal="fade">
+          <p className="lede">For over 11 years, one team has handled the design, carpentry and site work for homes, wardrobes and kitchens, hotels and workplaces.</p>
+          <div className="hero-actions">
+            <Link href="/projects" className="button">View our projects</Link>
+            <Link href="/contact" className="button-outline">Start a project</Link>
+          </div>
+        </div>
       </div>
-
-      <div className="wrapper relative z-10 flex flex-col gap-8 pb-24 pt-40 sm:pb-28 lg:pb-32">
-        <motion.p
-          className="eyebrow text-beige"
-          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.7, delay: prefersReducedMotion ? 0 : 0.1 }}
-        >
-          Interior Design • Turnkey Execution • Mumbai
-        </motion.p>
-
-        <RevealText
-          as="h1"
-          trigger="mount"
-          delay={0.3}
-          lines={["Spaces Designed", "Around the Way You Live."]}
-          className="max-w-4xl font-serif text-hero leading-[0.95] text-ivory"
-        />
-
-        <motion.p
-          className="text-measure text-lg text-ivory/80"
-          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.7, delay: prefersReducedMotion ? 0 : 0.9 }}
-        >
-          From the first idea to the final detail, KMD Interiors Pvt. Ltd. designs and
-          executes thoughtfully crafted residential, commercial and
-          hospitality spaces.
-        </motion.p>
-
-        <motion.div
-          className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2"
-          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.7, delay: prefersReducedMotion ? 0 : 1.1 }}
-        >
-          <Link
-            href="/projects"
-            className="group inline-flex items-center gap-2 border border-bronze px-6 py-3.5 text-sm tracking-wide text-ivory transition-colors duration-300 hover:bg-bronze"
-          >
-            Explore Our Projects
-            <span
-              aria-hidden="true"
-              className="transition-transform duration-300 group-hover:translate-x-1"
-            >
-              →
-            </span>
-          </Link>
-          <Link
-            href="/contact"
-            className="text-sm tracking-wide text-ivory/85 underline decoration-ivory/30 underline-offset-4 transition-colors duration-300 hover:text-bronze hover:decoration-bronze"
-          >
-            Start Your Project
-          </Link>
-        </motion.div>
+      <div className="hero-frame" role="group" aria-roledescription="slideshow" aria-label="Photographs of a finished apartment">
+        {SLIDES.map((photo, index) => (
+          <div key={photo.id} className={index === active ? "hero-slide is-active" : "hero-slide"} aria-hidden={index !== active}>
+            <Photo photo={photo} eager={index === 0} sizes="(min-width: 1500px) 1344px, calc(100vw - 48px)" className="h-full w-full" />
+          </div>
+        ))}
       </div>
-
-      <ScrollIndicator />
+      <div className="hero-meta">
+        <p className="note">{SLIDES[active].caption}</p>
+        <button type="button" className="hero-toggle" onClick={() => setPaused(!paused)}>
+          {paused ? "Play slideshow" : "Pause slideshow"}
+        </button>
+      </div>
     </section>
-  );
-}
-
-function ScrollIndicator() {
-  const prefersReducedMotion = useReducedMotion();
-
-  return (
-    <motion.div
-      className="relative z-10 flex flex-col items-center gap-3 pb-10"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: prefersReducedMotion ? 0 : 0.7, delay: prefersReducedMotion ? 0 : 1.5 }}
-    >
-      <span className="text-xs uppercase tracking-[0.2em] text-ivory/70">
-        Scroll to explore
-      </span>
-      <motion.span
-        aria-hidden="true"
-        className="h-10 w-px bg-ivory/40"
-        animate={
-          prefersReducedMotion
-            ? undefined
-            : { opacity: [0.3, 1, 0.3] }
-        }
-        transition={{ duration: 2, repeat: Infinity, ease: EASE }}
-      />
-    </motion.div>
   );
 }

@@ -1,78 +1,24 @@
 import type { ReactNode } from "react";
-import {
-  SITE_CONTACT,
-  SITE_CONTACT_MAPS_HREF,
-  SITE_CONTACT_WHATSAPP_HREF,
-} from "@/content/contact";
+import { SITE_CONTACT, SITE_CONTACT_MAPS_HREF, SITE_CONTACT_WHATSAPP_HREF } from "@/content/contact";
 
 export function ContactDetails() {
   return (
     <div className="flex flex-col gap-10">
-      <div className="flex flex-col gap-8 border-t border-beige pt-8">
+      <div className="flex flex-col gap-8 border-t border-rule pt-8">
         <ContactRow label="Call">
-          <a
-            href={`tel:${SITE_CONTACT.phoneTel}`}
-            className="font-serif text-2xl text-charcoal transition-colors duration-300 hover:text-bronze"
-          >
-            {SITE_CONTACT.phoneDisplay}
-          </a>
+          <a href={`tel:${SITE_CONTACT.phoneTel}`} className="subheading text-link w-fit">{SITE_CONTACT.phoneDisplay}</a>
         </ContactRow>
-
         <ContactRow label="Email">
-          <a
-            href={`mailto:${SITE_CONTACT.email}`}
-            className="font-serif text-2xl text-charcoal transition-colors duration-300 hover:text-bronze"
-          >
-            {SITE_CONTACT.email}
-          </a>
+          <a href={`mailto:${SITE_CONTACT.email}`} className="subheading text-link w-fit">{SITE_CONTACT.email}</a>
         </ContactRow>
-
         <ContactRow label="Office">
-          <address className="font-serif text-2xl not-italic text-charcoal">
-            <a
-              href={SITE_CONTACT_MAPS_HREF}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors duration-300 hover:text-bronze"
-            >
-              {SITE_CONTACT.addressLines.map((line) => (
-                <span key={line} className="block">
-                  {line}
-                </span>
-              ))}
-            </a>
+          <address className="subheading not-italic">
+            {SITE_CONTACT.addressLines.map((line) => <span key={line} className="block">{line}</span>)}
           </address>
-          <a
-            href={SITE_CONTACT_MAPS_HREF}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex w-fit items-center gap-2 text-sm tracking-wide text-bronze"
-          >
-            Get Directions
-            <span
-              aria-hidden="true"
-              className="transition-transform duration-300 group-hover:translate-x-1"
-            >
-              →
-            </span>
-          </a>
+          <a href={SITE_CONTACT_MAPS_HREF} target="_blank" rel="noopener noreferrer" className="text-link w-fit">Get directions in Google Maps</a>
         </ContactRow>
       </div>
-
-      <a
-        href={SITE_CONTACT_WHATSAPP_HREF}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group inline-flex w-fit items-center gap-2 border border-bronze px-6 py-3.5 text-sm tracking-wide text-charcoal transition-colors duration-300 hover:bg-bronze hover:text-ivory"
-      >
-        Message Us on WhatsApp
-        <span
-          aria-hidden="true"
-          className="transition-transform duration-300 group-hover:translate-x-1"
-        >
-          →
-        </span>
-      </a>
+      <a href={SITE_CONTACT_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="button-outline w-fit">Message us on WhatsApp</a>
     </div>
   );
 }
@@ -80,7 +26,7 @@ export function ContactDetails() {
 function ContactRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
-      <span className="eyebrow">{label}</span>
+      <h2 className="field-label">{label}</h2>
       {children}
     </div>
   );
