@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Marcellus, Mulish } from "next/font/google";
+import Script from "next/script";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import "./globals.css";
 
 // Chosen by the client from three previews: Marcellus, lettering based on
@@ -52,12 +54,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${marcellus.variable} ${mulish.variable} h-full antialiased`}>
+    // suppressHydrationWarning: the inline script adds the "js" class before React hydrates.
+    <html lang="en" className={`${marcellus.variable} ${mulish.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
+        {/* Reveal animations only hide content once this class is set, so the page reads fine without scripts. */}
+        <Script id="js-class" strategy="beforeInteractive">{"document.documentElement.classList.add('js')"}</Script>
         <a href="#main-content" className="skip-link">Skip to content</a>
         <Header />
         <main id="main-content" className="flex-1">{children}</main>
         <Footer />
+        <SmoothScroll />
       </body>
     </html>
   );

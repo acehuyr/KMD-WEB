@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Photo } from "@/components/ui/Photo";
 import { getPhoto } from "@/content/projects";
+import { SplitWords } from "@/components/motion/SplitWords";
 
 // Three views of one stone-and-brass apartment: the only 2048px sources,
 // and one tone family, so the crossfade never jumps between moods.
@@ -35,8 +36,8 @@ export function Hero() {
   return (
     <section className="wrapper" aria-labelledby="hero-heading">
       <div className="hero-top">
-        <h1 id="hero-heading" className="display">We design, make and finish luxury interiors from our own factory in Mumbai.</h1>
-        <div>
+        <h1 id="hero-heading" className="display" data-reveal="words-load"><SplitWords text="We design, make and finish luxury interiors from our own factory in Mumbai." /></h1>
+        <div data-reveal="fade">
           <p className="lede">For over 11 years, one team has handled the design, carpentry and site work for homes, wardrobes and kitchens, hotels and workplaces.</p>
           <div className="hero-actions">
             <Link href="/projects" className="button">View our projects</Link>

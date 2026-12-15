@@ -34,7 +34,7 @@ export function MobileMenu({ id, isOpen, onClose }: { id: string; isOpen: boolea
   if (!isOpen) return null;
 
   return (
-    <div ref={dialogRef} id={id} role="dialog" aria-modal="true" aria-label="Site menu" className="mobile-menu lg:hidden">
+    <div ref={dialogRef} id={id} role="dialog" aria-modal="true" aria-label="Site menu" data-lenis-prevent className="mobile-menu lg:hidden">
       <div className="wrapper flex h-[76px] items-center justify-between">
         <BrandMark tone="light" />
         <button ref={closeButtonRef} type="button" onClick={onClose} className="inline-flex h-11 w-11 items-center justify-center" aria-label="Close menu">

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { SERVICES } from "@/content/services";
 import { getPhoto } from "@/content/projects";
 import { Photo } from "@/components/ui/Photo";
+import { SplitWords } from "@/components/motion/SplitWords";
 
 // One photograph per service, in SERVICES order, all warm-neutral so the
 // swap between them stays calm.
@@ -21,7 +22,7 @@ export function Services() {
     <section id="services" className="band-dark section" aria-labelledby="services-heading">
       <div className="wrapper services-grid">
         <div>
-          <h2 id="services-heading" className="heading">We offer three services, and one team is responsible for all of them.</h2>
+          <h2 id="services-heading" className="heading" data-reveal="words"><SplitWords text="We offer three services, and one team is responsible for all of them." /></h2>
           <div className="service-frame">
             {PHOTOS.map((photo, index) => (
               <div key={photo.id} className={index === active ? "service-slide is-active" : "service-slide"} aria-hidden={index !== active}>

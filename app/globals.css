@@ -89,6 +89,23 @@ img { transition: transform .7s cubic-bezier(.22,1,.36,1); }
 .nav-link { position: relative; padding-block: 6px; font-size: 16px; transition: color .25s; }
 .nav-link:hover, .nav-link[aria-current="page"] { color: var(--bronze); }
 .nav-link[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+button.nav-link { font: inherit; font-size: 16px; }
+/* Projects drop-down (components/layout/ProjectsMenu.tsx) */
+.projects-menu { position: absolute; top: 100%; left: 0; right: 0; background: var(--paper); border-bottom: 1px solid var(--rule); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .3s ease, transform .45s cubic-bezier(.22,1,.36,1), visibility .3s; }
+.projects-menu[data-open] { opacity: 1; visibility: visible; transform: none; }
+.projects-menu-inner { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; padding-block: 32px 40px; }
+.projects-menu-links a { display: block; padding-block: 5px; font-size: 16px; transition: color .25s; }
+.projects-menu-links a:hover, .projects-menu-links a:focus-visible { color: var(--bronze); }
+.menu-strip { overflow: hidden; }
+.menu-track { display: flex; gap: 24px; width: max-content; }
+.menu-card { display: block; width: 260px; }
+.menu-card .note { display: block; margin-top: 8px; transition: opacity .3s; }
+.menu-card:hover .note { opacity: .5; }
+@media (prefers-reduced-motion: no-preference) {
+  .menu-track { animation: menu-drift 48s linear infinite; }
+  .menu-strip:hover .menu-track, .menu-strip:focus-within .menu-track, .projects-menu:not([data-open]) .menu-track { animation-play-state: paused; }
+}
+@keyframes menu-drift { to { transform: translateX(calc(-50% - 12px)); } }
 .mobile-menu { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; overflow-y: auto; background: var(--ink); color: var(--paper); }
 .mobile-menu .brand-logo { height: 52px; }
 .mobile-menu-link { display: flex; align-items: center; min-height: 64px; border-bottom: 1px solid rgb(255 255 255 / .16); font-family: var(--font-serif); font-size: 28px; transition: color .25s; }
@@ -133,17 +150,20 @@ img { transition: transform .7s cubic-bezier(.22,1,.36,1); }
   .selected-item-2 { padding-top: 0; }
 }
 
-/* Reel: a native horizontal row of daylight rooms. */
-.reel-viewport { overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 12px; }
-.reel-track { display: flex; align-items: flex-start; gap: 28px; width: max-content; padding-inline: 24px; }
-@media (min-width: 1024px) { .reel-track { gap: 40px; padding-inline: max(48px, calc((100vw - 90rem) / 2 + 48px)); } }
-.reel-item { flex: none; scroll-snap-align: start; scroll-margin-left: 24px; }
-.reel-link { display: block; overflow: hidden; }
-.reel-link:hover img, .reel-link:focus-visible img { transform: scale(1.03); }
-.reel-photo { height: clamp(300px, 36vw, 500px); }
-.reel-caption { margin-top: 12px; }
-.reel-end { flex: none; align-self: center; width: clamp(240px, 22vw, 320px); padding-block: 32px; border-block: 1px solid var(--rule); }
-.reel-end p { margin-bottom: 20px; }
+/* Photo board (components/home/PhotoBoard.tsx): glides with the mouse on
+   desktop; touch screens and reduced motion scroll it in both directions. */
+.board-viewport { --u: 1px; position: relative; height: clamp(560px, 82vh, 860px); overflow: auto; scrollbar-width: none; }
+.board-viewport::-webkit-scrollbar { display: none; }
+.board-viewport[data-glide] { overflow: hidden; }
+.board { position: relative; width: calc(var(--board-w) * var(--u)); height: calc(var(--board-h) * var(--u)); will-change: transform; }
+.board-item { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); }
+.board-link { display: block; overflow: hidden; }
+.board-link:hover img, .board-link:focus-visible img { transform: scale(1.03); }
+.board-caption { margin-top: 8px; transition: opacity .3s; }
+.board-item:hover .board-caption { opacity: .5; }
+.board-label { position: absolute; top: 0; left: 0; z-index: 2; margin: 18px 0 0 18px; padding: 6px 12px; background: var(--ink); color: var(--paper); font-size: 14px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.board-label[data-visible] { opacity: 1; }
+@media (max-width: 767px) { .board-viewport { --u: .55px; height: 72vh; } }
 
 /* Services */
 .services-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px 9%; align-items: start; }
@@ -215,7 +235,8 @@ img { transition: transform .7s cubic-bezier(.22,1,.36,1); }
 .gallery-group-header { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding-block: 20px 40px; border-top: 1px solid var(--ink); }
 .gallery-open { position: relative; display: block; width: 100%; overflow: hidden; cursor: zoom-in; }
 .gallery-open:hover img, .gallery-open:focus-visible img { transform: scale(1.03); }
-.gallery-caption { padding-block: 14px 18px; border-bottom: 1px solid var(--rule); }
+.gallery-caption { padding-block: 14px 18px; border-bottom: 1px solid var(--rule); transition: opacity .3s; }
+.gallery-figure:hover .gallery-caption { opacity: .5; }
 .gallery-figure { scroll-margin-top: 110px; }
 .photo-dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--ink); color: var(--paper); }
 .photo-dialog::backdrop { background: var(--ink); }
@@ -255,3 +276,23 @@ img { transition: transform .7s cubic-bezier(.22,1,.36,1); }
 .stats li { padding-top: 20px; border-top: 1px solid var(--ink); }
 .stats strong { display: block; font-family: var(--font-serif); font-weight: 400; font-size: clamp(34px, 3vw, 46px); line-height: 1.1; }
 @media (max-width: 767px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 6%; } }
+
+/*
+ * Motion, adapted from the reference site
+ * -----------------------------------------------------------------------
+ * A soft fade as each page loads, headings that rise word by word, and
+ * text that fades up as it scrolls in (components/motion). Content is only
+ * hidden while scripts run (.js) and the reader allows motion.
+ */
+.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+.split .wi { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .page-in { animation: page-in .6s ease both; }
+  [data-reveal="words-load"] .wi { animation: word-rise 1s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--i) * 45ms + 120ms); }
+  .js [data-reveal="words"] .wi { transform: translateY(110%); transition: transform 1s cubic-bezier(.22,1,.36,1) calc(var(--i) * 45ms); }
+  .js [data-reveal="words"].is-revealed .wi { transform: none; }
+  .js [data-reveal="fade"] { opacity: 0; transform: translateY(18px); transition: opacity .9s ease .15s, transform .9s cubic-bezier(.22,1,.36,1) .15s; }
+  .js [data-reveal="fade"].is-revealed { opacity: 1; transform: none; }
+}
+@keyframes page-in { from { opacity: 0; } }
+@keyframes word-rise { from { transform: translateY(110%); } }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Photo } from "@/components/ui/Photo";
 import { getPhoto } from "@/content/projects";
+import { SplitWords } from "@/components/motion/SplitWords";
 
 // Three rooms from the warm timber-and-amber family, so they sit together
 // on one screen. Descriptions follow the company profile.
@@ -14,8 +15,8 @@ export function FeaturedProjects() {
   return (
     <section className="wrapper section" aria-labelledby="selected-heading">
       <div className="section-head">
-        <h2 id="selected-heading" className="heading">These are some of the rooms we have designed, built and finished.</h2>
-        <p className="body-copy">Each one was made by our own team, from the carpentry and stonework to the lighting and the final polish.</p>
+        <h2 id="selected-heading" className="heading" data-reveal="words"><SplitWords text="These are some of the rooms we have designed, built and finished." /></h2>
+        <p className="body-copy" data-reveal="fade">Each one was made by our own team, from the carpentry and stonework to the lighting and the final polish.</p>
       </div>
       <div className="selected-grid">
         {WORK.map((item, index) => {

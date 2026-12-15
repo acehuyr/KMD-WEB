@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { Photo } from "@/components/ui/Photo";
-import { GALLERY, GALLERY_CATEGORIES, type GalleryCategory } from "@/content/projects";
+import { GALLERY, GALLERY_CATEGORIES, categorySlug, type GalleryCategory } from "@/content/projects";
 import { cx } from "@/lib/cx";
+import { SplitWords } from "@/components/motion/SplitWords";
 
 // Every photograph sits in the same 4:3 frame, three to a row. A group
 // that doesn't divide by three ends on rows of two wider frames rather
@@ -32,7 +33,7 @@ function rowsFor(category: GalleryCategory, count: number): number[] {
   return override && override.reduce((sum, n) => sum + n, 0) === count ? override : rowSizes(count);
 }
 
-const slug = (category: string) => category.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+const slug = categorySlug;
 
 // Keep each photograph's position in GALLERY, so the viewer runs straight
 // through every category.
@@ -73,7 +74,7 @@ export function PhotoGallery() {
       {GROUPS.map(({ category, photos }) => (
         <section key={category} id={slug(category)} className="gallery-group" aria-labelledby={`${slug(category)}-heading`}>
           <header className="gallery-group-header">
-            <h2 id={`${slug(category)}-heading`} className="heading">{category}</h2>
+            <h2 id={`${slug(category)}-heading`} className="heading" data-reveal="words"><SplitWords text={category} /></h2>
             <p className="note">{photos.length} photographs</p>
           </header>
           <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-6">
@@ -93,7 +94,7 @@ export function PhotoGallery() {
           </div>
         </section>
       ))}
-      <dialog ref={dialog} className="photo-dialog band-dark" aria-labelledby="photo-dialog-title" onClose={() => setActive(null)}
+      <dialog ref={dialog} className="photo-dialog band-dark" data-lenis-prevent aria-labelledby="photo-dialog-title" onClose={() => setActive(null)}
         // Any click that isn't on the photograph itself or a button closes the viewer.
         onClick={(event) => { if (!(event.target as Element).closest("img, button")) dialog.current?.close(); }}
         onKeyDown={(event) => { if (event.key === "ArrowRight") { event.preventDefault(); step(1); } if (event.key === "ArrowLeft") { event.preventDefault(); step(-1); } }}>

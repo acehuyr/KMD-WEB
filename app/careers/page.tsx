@@ -3,6 +3,7 @@ import { Photo } from "@/components/ui/Photo";
 import { OpenPositions } from "@/components/careers/OpenPositions";
 import { ApplicationForm } from "@/components/careers/ApplicationForm";
 import { getPhoto } from "@/content/projects";
+import { SplitWords } from "@/components/motion/SplitWords";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -20,8 +21,8 @@ export default function CareersPage() {
       <section aria-labelledby="careers-heading" className="wrapper page-head">
         <div className="grid items-end gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-[8%]">
           <div>
-            <h1 id="careers-heading" className="display">Join the designers, project managers and craftsmen who build our interiors.</h1>
-            <p className="lede">We look for people who care about finishing, whether they work at a drawing board, on site or in our factory.</p>
+            <h1 id="careers-heading" className="display" data-reveal="words-load"><SplitWords text="Join the designers, project managers and craftsmen who build our interiors." /></h1>
+            <p className="lede" data-reveal="fade">We look for people who care about finishing, whether they work at a drawing board, on site or in our factory.</p>
           </div>
           <figure>
             <Photo photo={CAREERS_PHOTO} sizes="(min-width: 1024px) 36vw, calc(100vw - 48px)" natural className="w-full" />
@@ -31,12 +32,12 @@ export default function CareersPage() {
       </section>
 
       <section aria-labelledby="open-positions-heading" className="wrapper section border-t border-rule">
-        <h2 id="open-positions-heading" className="heading mb-10">Open positions</h2>
+        <h2 id="open-positions-heading" className="heading mb-10" data-reveal="words"><SplitWords text="Open positions" /></h2>
         <OpenPositions />
       </section>
 
       <section aria-labelledby="apply-heading" className="wrapper section border-t border-rule">
-        <h2 id="apply-heading" className="heading mb-4">Send us your CV and tell us what you would like to do.</h2>
+        <h2 id="apply-heading" className="heading mb-4" data-reveal="words"><SplitWords text="Send us your CV and tell us what you would like to do." /></h2>
         <p className="body-copy mb-12">We keep every application on file and contact you when a suitable role opens.</p>
         <div className="max-w-3xl">
           <ApplicationForm />

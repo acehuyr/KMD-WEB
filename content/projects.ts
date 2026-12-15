@@ -14,6 +14,9 @@ export const GALLERY_CATEGORIES = [
 
 export type GalleryCategory = (typeof GALLERY_CATEGORIES)[number];
 
+/** URL fragment for a category on the projects page, e.g. "living-dining". */
+export const categorySlug = (category: string) => category.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+
 export type GalleryPhoto = {
   id: string;
   src: string;

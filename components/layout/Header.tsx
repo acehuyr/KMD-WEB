@@ -7,6 +7,7 @@ import { NAV_LINKS } from "@/lib/nav-links";
 import { Logo } from "./Logo";
 import { NavLink } from "./NavLink";
 import { MobileMenu } from "./MobileMenu";
+import { ProjectsMenu } from "./ProjectsMenu";
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -33,7 +34,7 @@ export function Header() {
       <div className="wrapper header-inner">
         <Logo />
         <nav aria-label="Primary" className="hidden items-center gap-10 lg:flex">
-          {NAV_LINKS.map((link) => <NavLink key={link.href} href={link.href}>{link.label}</NavLink>)}
+          {NAV_LINKS.map((link) => link.href === "/projects" ? <ProjectsMenu key={link.href} /> : <NavLink key={link.href} href={link.href}>{link.label}</NavLink>)}
         </nav>
         <div className="flex items-center gap-3">
           <Link href="/contact" className="button hidden sm:inline-flex">Contact us</Link>
