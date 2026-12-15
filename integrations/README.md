@@ -10,6 +10,11 @@ two places. Set up either or both:
 If neither is set up, or both fail, the visitor is told to call or email
 instead. Nothing is silently lost.
 
+The Careers page form (`app/careers/actions.ts`) uses the same email
+settings: each application arrives at the same address with the CV
+attached (PDF or Word, up to 4 MB). Applications go by email only,
+because the Google Sheet can't hold a file.
+
 Settings live in environment variables (listed in `.env.example`):
 `.env.local` on your computer, and Vercel's Environment Variables for
 the live site.

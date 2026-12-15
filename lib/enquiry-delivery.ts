@@ -5,7 +5,8 @@ import nodemailer from "nodemailer";
  * the studio, and a row in a Google Sheet (which opens in Excel via
  * File → Download → .xlsx). Each channel switches itself on when its
  * environment variables are set — see .env.example — so either can be
- * used alone.
+ * used alone. Job applications go by email only, with the CV attached
+ * (deliverApplication), because the sheet can't hold a file.
  *
  * Server-only: this reads mail and webhook secrets from the environment.
  * Import it from server actions, never from a client component.
@@ -49,27 +50,34 @@ function escapeHtml(value: string) {
     .replace(/"/g, "&quot;");
 }
 
-export function buildEnquiryEmail(enquiry: Enquiry) {
-  const rows = (Object.keys(LABELS) as (keyof Enquiry)[]).filter((key) => enquiry[key]);
-  const text = rows.map((key) => `${LABELS[key]}: ${enquiry[key]}`).join("\n\n");
+/** The plain-text and HTML body shared by every email the website sends. */
+function emailBody(title: string, rows: [label: string, value: string][], replyName: string) {
+  const filled = rows.filter(([, value]) => value);
+  const text = filled.map(([label, value]) => `${label}: ${value}`).join("\n\n");
   const html = `
     <div style="font-family:Arial,sans-serif;font-size:14px;color:#292e25">
-      <h2 style="font-weight:normal;margin:0 0 16px">New enquiry from the website</h2>
+      <h2 style="font-weight:normal;margin:0 0 16px">${title}</h2>
       <table cellpadding="8" style="border-collapse:collapse">
-        ${rows.map((key) => `
+        ${filled.map(([label, value]) => `
           <tr style="border-bottom:1px solid #dcd2c2;vertical-align:top">
-            <td style="color:#8c6f4e;white-space:nowrap">${LABELS[key]}</td>
-            <td style="white-space:pre-wrap">${escapeHtml(enquiry[key])}</td>
+            <td style="color:#8c6f4e;white-space:nowrap">${label}</td>
+            <td style="white-space:pre-wrap">${escapeHtml(value)}</td>
           </tr>`).join("")}
       </table>
-      <p style="color:#4c5145;margin-top:20px">Reply to this email to answer ${escapeHtml(enquiry.name)} directly.</p>
+      <p style="color:#4c5145;margin-top:20px">Reply to this email to answer ${escapeHtml(replyName)} directly.</p>
     </div>`;
+  return { text, html };
+}
+
+export function buildEnquiryEmail(enquiry: Enquiry) {
+  const keys = Object.keys(LABELS) as (keyof Enquiry)[];
+  const { text, html } = emailBody("New enquiry from the website", keys.map((key) => [LABELS[key], enquiry[key]]), enquiry.name);
   const subject = `New enquiry — ${enquiry.name}${enquiry.projectType ? ` (${enquiry.projectType})` : ""}`;
   return { subject, text, html };
 }
 
-/** Email to the studio, sent through any SMTP account (Gmail by default). */
-function emailChannel(): Channel | null {
+/** The SMTP account that sends website email (Gmail by default), or null if it isn't set up. */
+function mailer() {
   const user = env("SMTP_USER");
   const pass = env("SMTP_PASS");
   const to = env("ENQUIRY_TO_EMAIL");
@@ -86,26 +94,34 @@ function emailChannel(): Channel | null {
     // crashed the page. It picks the mail server's address at random from
     // its IPv4 and IPv6 ones, and where IPv6 isn't routed (as on Vercel)
     // the connection just hangs. Giving up after a few seconds moves on to
-    // the next address, well inside maxDuration in app/contact/page.tsx.
+    // the next address, well inside maxDuration in app/contact/page.tsx
+    // and app/careers/page.tsx.
     connectionTimeout: 5_000,
     greetingTimeout: 10_000,
     socketTimeout: 20_000,
   });
 
+  // Gmail only sends as the signed-in account; the visitor goes in
+  // Reply-To so answering the email reaches them.
+  const addresses = (name: string, email: string) => ({
+    from: { name: "KMD Interiors Website", address: user },
+    to,
+    replyTo: { name, address: email },
+  });
+
+  return { transport, addresses };
+}
+
+/** Email to the studio. */
+function emailChannel(): Channel | null {
+  const mail = mailer();
+  if (!mail) return null;
+
   return {
     name: "email",
     async send(enquiry) {
       const { subject, text, html } = buildEnquiryEmail(enquiry);
-      await transport.sendMail({
-        // Gmail only sends as the signed-in account; the visitor goes in
-        // Reply-To so answering the email reaches them.
-        from: { name: "KMD Interiors Website", address: user },
-        to,
-        replyTo: { name: enquiry.name, address: enquiry.email },
-        subject,
-        text,
-        html,
-      });
+      await mail.transport.sendMail({ ...mail.addresses(enquiry.name, enquiry.email), subject, text, html });
     },
   };
 }
@@ -153,4 +169,56 @@ export async function deliverEnquiry(enquiry: Enquiry): Promise<"delivered" | "f
     }
   });
   return results.some((result) => result.status === "fulfilled") ? "delivered" : "failed";
+}
+
+export type Application = {
+  name: string;
+  email: string;
+  phone: string;
+  role: string;
+  experience: string;
+  message: string;
+};
+
+const APPLICATION_LABELS: Record<keyof Application, string> = {
+  name: "Name",
+  email: "Email",
+  phone: "Phone",
+  role: "Role",
+  experience: "Experience",
+  message: "Message",
+};
+
+export type Attachment = { filename: string; content: Buffer; contentType: string };
+
+/** Emails a job application to the studio, with the CV attached when there is one. */
+export async function deliverApplication(
+  application: Application,
+  cv: Attachment | null
+): Promise<"delivered" | "failed" | "not-configured"> {
+  const mail = mailer();
+  if (!mail) {
+    console.error("[application] Email isn't configured — set the SMTP_* variables (see .env.example).");
+    return "not-configured";
+  }
+
+  const keys = Object.keys(APPLICATION_LABELS) as (keyof Application)[];
+  const rows: [string, string][] = keys.map((key) => [APPLICATION_LABELS[key], application[key]]);
+  rows.push(["CV", cv ? `Attached as ${cv.filename}` : "Not attached"]);
+  const { text, html } = emailBody("New job application from the website", rows, application.name);
+  const subject = `Job application — ${application.name}${application.role ? ` (${application.role})` : ""}`;
+
+  try {
+    await mail.transport.sendMail({
+      ...mail.addresses(application.name, application.email),
+      subject,
+      text,
+      html,
+      attachments: cv ? [cv] : [],
+    });
+    return "delivered";
+  } catch (error) {
+    console.error("[application] Email delivery failed:", error);
+    return "failed";
+  }
 }

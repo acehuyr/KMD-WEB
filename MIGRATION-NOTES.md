@@ -172,12 +172,11 @@ carousel is empty and the entries behind it are demo posts. So:
 
 ## Needs a human decision
 
-1. **The contact and careers forms silently discard every submission.**
-   Both validate their fields and then tell the visitor their enquiry or
-   application was received, but no email service, CRM or ATS is wired up
-   and the form data is dropped. This is the highest-priority item — it is
-   lost business, not a cosmetic issue. See `app/contact/actions.ts` and
-   `app/careers/actions.ts`.
+1. **Form delivery — resolved.** The contact form emails each enquiry
+   (and can add it to a Google Sheet); the careers form emails each
+   application with the CV attached. Both only confirm receipt once the
+   email is accepted. They need the `SMTP_*` variables set in Vercel —
+   see `integrations/README.md`.
 2. **"86+ Awards Win"** — publish it or drop it. If KMD can name the
    awards, add the stat back in `content/company.ts` and consider an
    awards section. If not, it should stay off the site.

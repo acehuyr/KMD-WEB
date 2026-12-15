@@ -1,17 +1,68 @@
 "use client";
 
-import { useActionState } from "react";
+import { startTransition, useActionState, useEffect, useRef, type FormEvent } from "react";
 import { FormField } from "@/components/forms/FormField";
 import { submitApplication, type ApplicationFormState } from "@/app/careers/actions";
 import { cx } from "@/lib/cx";
+import { CV_ACCEPT, CV_MAX_BYTES, CV_MAX_MB } from "@/lib/cv-upload";
+import { SITE_CONTACT } from "@/content/contact";
 
 const initialState: ApplicationFormState = { status: "idle", message: "" };
 
+// Stops an oversized CV before it uploads: past the server's size limit
+// the request fails outright instead of returning a message.
+function checkCvSize(event: FormEvent<HTMLFormElement>) {
+  const input = event.target;
+  if (!(input instanceof HTMLInputElement) || input.name !== "cv") return;
+  const file = input.files?.[0];
+  input.setCustomValidity(
+    file && file.size > CV_MAX_BYTES ? `Your CV is larger than ${CV_MAX_MB} MB. Please choose a smaller file.` : ""
+  );
+  input.reportValidity();
+}
+
 export function ApplicationForm() {
-  const [state, formAction, pending] = useActionState(submitApplication, initialState);
+  const [state, formAction, pending] = useActionState(
+    async (previous: ApplicationFormState, data: FormData): Promise<ApplicationFormState> => {
+      try {
+        return await submitApplication(previous, data);
+      } catch {
+        // A network interruption or server timeout must not crash the form
+        // or claim that the application was sent. Keep the applicant's draft.
+        return {
+          status: "error",
+          message: `We couldn't confirm whether your application was sent. Your details are still here. Please email your CV to ${SITE_CONTACT.email} before trying again.`,
+        };
+      }
+    },
+    initialState
+  );
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // React resets a form after every action, which would wipe the
+  // applicant's answers and CV when sending fails. Submitting through a
+  // transition skips that reset, so the form is only cleared once the
+  // application is received, as in the contact form.
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (pending) return;
+    const formData = new FormData(event.currentTarget);
+    startTransition(() => formAction(formData));
+  };
+
+  useEffect(() => {
+    if (state.status === "success") formRef.current?.reset();
+  }, [state]);
 
   return (
-    <form action={formAction} className="flex flex-col gap-10">
+    <form ref={formRef} action={formAction} onSubmit={onSubmit} onChange={checkCvSize} className="flex flex-col gap-10">
+      {/* Spam trap: invisible to people, irresistible to bots. */}
+      <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+        <label>
+          Leave this empty
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
       <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
         <FormField label="Name" name="name" required placeholder="Your full name" />
         <FormField label="Email" name="email" type="email" required placeholder="you@email.com" />
@@ -28,9 +79,9 @@ export function ApplicationForm() {
         />
         <FormField
           as="file"
-          label="Your CV"
+          label={`Your CV (PDF or Word, up to ${CV_MAX_MB} MB)`}
           name="cv"
-          accept=".pdf,.doc,.docx"
+          accept={CV_ACCEPT}
         />
       </div>
 

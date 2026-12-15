@@ -16,6 +16,13 @@ const nextConfig: NextConfig = {
      */
     qualities: [75, 90],
   },
+  experimental: {
+    serverActions: {
+      // The careers form uploads CVs of up to 4 MB (lib/cv-upload.ts);
+      // the default limit is 1 MB. 4.5 MB is also Vercel's own ceiling.
+      bodySizeLimit: "4.5mb",
+    },
+  },
 };
 
 export default nextConfig;
