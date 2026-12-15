@@ -5,6 +5,11 @@ import { ApplicationForm } from "@/components/careers/ApplicationForm";
 import { getPhoto } from "@/content/projects";
 import { SplitWords } from "@/components/motion/SplitWords";
 
+// The application form's server action runs under this page's time
+// limit. Emailing a CV through Gmail takes a few seconds, more if a mail
+// server address has to be retried (lib/enquiry-delivery.ts).
+export const maxDuration = 60;
+
 export const metadata: Metadata = {
   title: "Careers",
   description:
