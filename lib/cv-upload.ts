@@ -5,4 +5,4 @@
  */
 export const CV_MAX_MB = 4;
 export const CV_MAX_BYTES = CV_MAX_MB * 1024 * 1024;
-export const CV_ACCEPT = ".pdf,.doc,.docx";
+export const CV_ACCEPT = ".pdf,application/pdf";

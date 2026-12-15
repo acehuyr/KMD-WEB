@@ -12,7 +12,7 @@ instead. Nothing is silently lost.
 
 The Careers page form (`app/careers/actions.ts`) uses the same email
 settings: each application arrives at the same address with the CV
-attached (PDF or Word, up to 4 MB). Applications go by email only,
+attached (PDF only, up to 4 MB). Applications go by email only,
 because the Google Sheet can't hold a file.
 
 Settings live in environment variables (listed in `.env.example`):

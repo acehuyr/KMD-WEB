@@ -9,14 +9,21 @@ import { SITE_CONTACT } from "@/content/contact";
 
 const initialState: ApplicationFormState = { status: "idle", message: "" };
 
-// Stops an oversized CV before it uploads: past the server's size limit
-// the request fails outright instead of returning a message.
-function checkCvSize(event: FormEvent<HTMLFormElement>) {
+// Flags a CV that isn't a PDF, or is too big, as soon as it's chosen. The
+// server checks both again; past its size limit the request would fail
+// outright instead of returning a message.
+function checkCv(event: FormEvent<HTMLFormElement>) {
   const input = event.target;
   if (!(input instanceof HTMLInputElement) || input.name !== "cv") return;
   const file = input.files?.[0];
   input.setCustomValidity(
-    file && file.size > CV_MAX_BYTES ? `Your CV is larger than ${CV_MAX_MB} MB. Please choose a smaller file.` : ""
+    !file
+      ? ""
+      : !file.name.toLowerCase().endsWith(".pdf")
+        ? "Your CV must be a PDF file. Please save it as a PDF and choose it again."
+        : file.size > CV_MAX_BYTES
+          ? `Your CV is larger than ${CV_MAX_MB} MB. Please choose a smaller file.`
+          : ""
   );
   input.reportValidity();
 }
@@ -77,7 +84,7 @@ export function ApplicationForm() {
   }, [state]);
 
   return (
-    <form ref={formRef} action={formAction} onSubmit={onSubmit} onChange={checkCvSize} className="flex flex-col gap-10">
+    <form ref={formRef} action={formAction} onSubmit={onSubmit} onChange={checkCv} className="flex flex-col gap-10">
       {/* Spam trap: invisible to people, irresistible to bots. */}
       <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
         <label>
@@ -101,7 +108,7 @@ export function ApplicationForm() {
         />
         <FormField
           as="file"
-          label={`Your CV (PDF or Word, up to ${CV_MAX_MB} MB)`}
+          label={`Your CV (PDF, up to ${CV_MAX_MB} MB)`}
           name="cv"
           accept={CV_ACCEPT}
         />
