@@ -1,33 +1,46 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
 import { Photo } from "@/components/ui/Photo";
-import { Reveal } from "@/components/ui/Reveal";
-import { GALLERY } from "@/content/projects";
+import { GALLERY, GALLERY_CATEGORIES, type GalleryCategory } from "@/content/projects";
 import { cx } from "@/lib/cx";
 
-// Keep the editorial rhythm, but let each photograph determine its height.
-// This preserves every room's complete field of view, including triptychs.
-const SPANS: Record<string, string> = {
-  "living-room-city-view": "lg:col-span-12",
-  "living-room-timber-ceiling": "lg:col-span-12",
-  "residence-passages": "lg:col-span-12",
-  "bedroom-agate-panels": "lg:col-span-7",
-  "bedroom-blue-headboard": "lg:col-span-5",
-  "living-room-teak-floor": "lg:col-span-7",
-  "living-room-teak-floor-seating": "lg:col-span-5",
-  "bedroom-contemporary-white": "lg:col-span-6",
-  "bathroom-sculpted-white": "lg:col-span-6",
-  "entrance-brass-screen": "lg:col-span-7",
-  "powder-room-quartzite": "lg:col-span-5",
-  "lounge-brass-chandelier": "lg:col-span-6",
-  "living-room-evening": "lg:col-span-6",
-  "living-room-marble-credenza": "lg:col-span-7",
-  "corridor-fitted-joinery": "lg:col-span-5",
-  "dining-room-crane-artwork": "lg:col-span-12",
+// Every photograph sits in the same 4:3 frame, three to a row. A group
+// that doesn't divide by three ends on rows of two wider frames rather
+// than one lone photograph. GALLERY's order sets which photos share a row.
+function rowSizes(count: number): number[] {
+  if (count < 3) return [count];
+  const rest = count % 3;
+  const threes = Math.floor(count / 3) - (rest === 1 ? 1 : 0);
+  return [...Array<number>(threes).fill(3), ...(rest === 1 ? [2, 2] : rest === 2 ? [2] : [])];
+}
+
+// Bedrooms holds two warm and four cool photographs: pairs keep every row
+// in one tone. Ignored if it stops matching the group's size.
+const ROW_OVERRIDES: Partial<Record<GalleryCategory, number[]>> = { Bedrooms: [2, 2, 2] };
+
+const SPAN: Record<number, string> = { 1: "lg:col-span-6", 2: "lg:col-span-3", 3: "lg:col-span-2" };
+const SIZES: Record<number, string> = {
+  1: "(min-width: 768px) 94vw, calc(100vw - 48px)",
+  2: "(min-width: 1024px) 47vw, (min-width: 768px) 47vw, calc(100vw - 48px)",
+  3: "(min-width: 1024px) 31vw, (min-width: 768px) 47vw, calc(100vw - 48px)",
 };
+
+function rowsFor(category: GalleryCategory, count: number): number[] {
+  const override = ROW_OVERRIDES[category];
+  return override && override.reduce((sum, n) => sum + n, 0) === count ? override : rowSizes(count);
+}
+
+const slug = (category: string) => category.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+
+// Keep each photograph's position in GALLERY, so the viewer runs straight
+// through every category.
+const GROUPS = GALLERY_CATEGORIES.map((category) => {
+  const photos = GALLERY.map((photo, index) => ({ photo, index })).filter(({ photo }) => photo.category === category);
+  const perRow = rowsFor(category, photos.length).flatMap((size) => Array<number>(size).fill(size));
+  return { category, photos: photos.map((item, i) => ({ ...item, perRow: perRow[i] })) };
+});
 
 export function PhotoGallery() {
   const [active, setActive] = useState<number | null>(null);
@@ -51,47 +64,59 @@ export function PhotoGallery() {
 
   return (
     <>
-    <div className="gallery-intro"><span className="micro-label">{String(GALLERY.length).padStart(2, "0")} / A closer look</span><span>Select a photograph to explore</span></div>
-    <div className="portfolio-gallery grid grid-cols-1 items-start gap-x-8 gap-y-14 lg:grid-cols-12 lg:gap-y-20">
-      {GALLERY.map((photo, index) => {
-        const span = SPANS[photo.id] ?? "lg:col-span-6";
-        const columns = Number(span.split("-").at(-1));
-        return (
-          <Reveal
-            as="figure"
-            variant="image"
-            id={photo.id}
-            key={photo.id}
-            className={cx("gallery-figure col-span-1", span)}
-          >
-            <button type="button" className="gallery-open" data-cursor="view" data-cursor-label="Open" onClick={() => setActive(index)} aria-label={`View full image: ${photo.caption}`} aria-haspopup="dialog">
-            <Photo
-              photo={photo}
-              natural
-              sizes={`(min-width: 1024px) ${Math.round(columns / 12 * 94)}vw, calc(100vw - 48px)`}
-              eager={index === 0}
-              className="w-full"
-            />
-            <span className="gallery-open-label" aria-hidden="true">View space <Maximize2 size={15} strokeWidth={1.5} /></span>
-            </button>
-            <figcaption className="gallery-caption">
-              <span className="gallery-number">{String(index + 1).padStart(2, "0")}</span>
-              <span>{photo.caption}</span>
-            </figcaption>
-          </Reveal>
-        );
-      })}
-    </div>
-    <dialog ref={dialog} className="photo-dialog" data-lenis-prevent aria-labelledby="photo-dialog-title" onClose={() => setActive(null)} onKeyDown={(event) => { if (event.key === "ArrowRight") { event.preventDefault(); step(1); } if (event.key === "ArrowLeft") { event.preventDefault(); step(-1); } }}>
-      {photo && <div className="photo-dialog-layout">
-        <header className="photo-dialog-header"><span className="micro-label">KMD Interiors Pvt. Ltd. / Selected spaces</span><button type="button" className="circle-control" aria-label="Close photo viewer" onClick={() => dialog.current?.close()}><X size={22} /></button></header>
-        <div className="photo-dialog-image" key={photo.id}><Image src={photo.src} alt={photo.alt} fill sizes="95vw" quality={90} className="object-contain" loading="eager" /></div>
-        <div className="photo-dialog-footer">
-          <div aria-live="polite" aria-atomic="true"><span className="micro-label">{String((active ?? 0) + 1).padStart(2, "0")} / {GALLERY.length}</span><h2 id="photo-dialog-title">{photo.caption}</h2></div>
-          <div className="photo-dialog-controls"><button type="button" className="circle-control" aria-label="Previous photograph" onClick={() => step(-1)}><ArrowLeft size={20} /></button><button type="button" className="circle-control" aria-label="Next photograph" onClick={() => step(1)}><ArrowRight size={20} /></button></div>
-        </div>
-      </div>}
-    </dialog>
+      <div className="gallery-intro">
+        <p className="note">{GALLERY.length} photographs in {GROUPS.length} groups. Select a photograph to see it larger.</p>
+        <nav aria-label="Gallery groups" className="gallery-index">
+          {GROUPS.map(({ category }) => <a key={category} href={`#${slug(category)}`}>{category}</a>)}
+        </nav>
+      </div>
+      {GROUPS.map(({ category, photos }) => (
+        <section key={category} id={slug(category)} className="gallery-group" aria-labelledby={`${slug(category)}-heading`}>
+          <header className="gallery-group-header">
+            <h2 id={`${slug(category)}-heading`} className="heading">{category}</h2>
+            <p className="note">{photos.length} photographs</p>
+          </header>
+          <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-6">
+            {photos.map(({ photo, index, perRow }, i) => (
+              <figure
+                id={photo.id}
+                key={photo.id}
+                // On tablets (two columns) an odd last photograph takes the full row.
+                className={cx("gallery-figure", SPAN[perRow], i === photos.length - 1 && photos.length % 2 === 1 && "md:col-span-2")}
+              >
+                <button type="button" className="gallery-open" onClick={() => setActive(index)} aria-label={`View larger: ${photo.caption}`} aria-haspopup="dialog">
+                  <Photo photo={photo} sizes={SIZES[perRow]} eager={index === 0} className="aspect-[4/3] w-full" />
+                </button>
+                <figcaption className="gallery-caption">{photo.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))}
+      <dialog ref={dialog} className="photo-dialog band-dark" aria-labelledby="photo-dialog-title" onClose={() => setActive(null)}
+        // Any click that isn't on the photograph itself or a button closes the viewer.
+        onClick={(event) => { if (!(event.target as Element).closest("img, button")) dialog.current?.close(); }}
+        onKeyDown={(event) => { if (event.key === "ArrowRight") { event.preventDefault(); step(1); } if (event.key === "ArrowLeft") { event.preventDefault(); step(-1); } }}>
+        {photo && <div className="photo-dialog-layout">
+          <div className="photo-dialog-header">
+            <p className="note">{photo.category}</p>
+            {/* Hidden until focused: mouse users click outside the photo or press Escape. */}
+            <button type="button" className="dialog-button sr-only focus-visible:not-sr-only" onClick={() => dialog.current?.close()}>Close</button>
+          </div>
+          {/* Sized to the photograph itself, so the space around it counts as "outside". */}
+          <div className="photo-dialog-image" key={photo.id} style={{ "--ratio": photo.width / photo.height } as CSSProperties}><Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="95vw" quality={90} loading="eager" /></div>
+          <div className="photo-dialog-footer">
+            <div aria-live="polite" aria-atomic="true">
+              <h2 id="photo-dialog-title" className="subheading">{photo.caption}</h2>
+              <p className="note">Photograph {(active ?? 0) + 1} of {GALLERY.length}</p>
+            </div>
+            <div className="photo-dialog-controls">
+              <button type="button" className="dialog-button" onClick={() => step(-1)}>Previous</button>
+              <button type="button" className="dialog-button" onClick={() => step(1)}>Next</button>
+            </div>
+          </div>
+        </div>}
+      </dialog>
     </>
   );
 }

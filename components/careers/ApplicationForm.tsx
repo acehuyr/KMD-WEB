@@ -17,7 +17,7 @@ export function ApplicationForm() {
         <FormField label="Email" name="email" type="email" required placeholder="you@email.com" />
         <FormField label="Phone" name="phone" type="tel" required placeholder="+91" />
         <FormField
-          label="Role Interested In"
+          label="Role you are interested in"
           name="role"
           placeholder="e.g. Interior Designer"
         />
@@ -28,7 +28,7 @@ export function ApplicationForm() {
         />
         <FormField
           as="file"
-          label="CV Upload"
+          label="Your CV"
           name="cv"
           accept=".pdf,.doc,.docx"
         />
@@ -43,18 +43,8 @@ export function ApplicationForm() {
       />
 
       <div className="flex flex-col gap-4">
-        <button
-          type="submit"
-          disabled={pending}
-          className="group inline-flex w-fit items-center gap-2 border border-bronze px-6 py-3.5 text-sm tracking-wide text-charcoal transition-colors duration-300 hover:bg-bronze hover:text-ivory disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {pending ? "Sending…" : "Submit Application"}
-          <span
-            aria-hidden="true"
-            className="transition-transform duration-300 group-hover:translate-x-1"
-          >
-            →
-          </span>
+        <button type="submit" disabled={pending} className="button w-fit">
+          {pending ? "Sending…" : "Submit application"}
         </button>
 
         {state.message && (
@@ -62,7 +52,7 @@ export function ApplicationForm() {
             aria-live="polite"
             className={cx(
               "text-sm",
-              state.status === "error" ? "text-bronze-dark" : "text-charcoal-soft"
+              state.status === "error" ? "text-bronze" : "text-ink-soft"
             )}
           >
             {state.message}

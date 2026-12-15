@@ -1,31 +1,39 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { Photo } from "@/components/ui/Photo";
-import { MaskedLines } from "@/components/ui/MaskedLines";
-import { Parallax } from "@/components/ui/Parallax";
-import { Reveal } from "@/components/ui/Reveal";
 import { getPhoto } from "@/content/projects";
 
-const work = [
-  { id: "living-room-evening", title: "The softer side of living", detail: "Living spaces / Material & mood" },
-  { id: "powder-room-quartzite", title: "A study in natural textures", detail: "Intimate spaces / Stone & walnut" },
-  { id: "bedroom-contemporary-white", title: "A moment of calm", detail: "Private spaces / Form & light" },
+// Three rooms from the warm timber-and-amber family, so they sit together
+// on one screen. Descriptions follow the company profile.
+const WORK = [
+  { id: "grand-formal-living", text: "Deep leather seating and a sculpted timber coffee table sit on a hand-knotted rug over walnut flooring.", sizes: "(min-width: 768px) 55vw, 100vw" },
+  { id: "bedroom-patterned-wardrobe", text: "A wall of full-height patterned wardrobe shutters runs beside the bed, under a dark timber ceiling.", sizes: "(min-width: 768px) 33vw, 100vw" },
+  { id: "curved-dressing-island", text: "Curved high-gloss wardrobes wrap the room around a stone-topped island on an LED-lit plinth.", sizes: "(min-width: 768px) 70vw, 100vw" },
 ];
 
 export function FeaturedProjects() {
   return (
-    <section className="selected-section" aria-labelledby="selected-heading">
-      <div className="wrapper">
-        <div className="section-index"><span className="eyebrow">02 / Selected work</span><span className="micro-label">A glimpse into our world</span></div>
-        <div className="section-title-row"><h2 id="selected-heading" className="editorial-heading"><MaskedLines lines={["Spaces with", <em key="em">something to say.</em>]} /></h2><Link href="/projects" className="text-link">Explore all interiors <ArrowUpRight size={18} /></Link></div>
-        <div className="selected-grid">
-          {work.map((item, index) => <div className={`selected-item selected-item-${index + 1}`} key={item.id}>
-            <Link href={`/projects#${item.id}`} className="work-link" data-cursor="view" aria-label={`Explore ${item.title}`}>
-              <Reveal variant="image" className="work-image"><Parallax><Photo photo={getPhoto(item.id)} natural sizes={index === 2 ? "(min-width: 768px) 70vw, 100vw" : index === 1 ? "(min-width: 768px) 33vw, 82vw" : "(min-width: 768px) 55vw, 100vw"} className="w-full" /></Parallax></Reveal>
-              <div className="work-caption"><div><span className="micro-label">{item.detail}</span><h3>{item.title}</h3></div><span className="work-arrow" data-magnetic><ArrowUpRight size={22} strokeWidth={1.25} /></span></div>
-            </Link>
-          </div>)}
-          <div className="selected-note"><span aria-hidden="true">✳</span><p>Different spaces.<br />The same obsession<br />with <em>detail.</em></p></div>
+    <section className="wrapper section" aria-labelledby="selected-heading">
+      <div className="section-head">
+        <h2 id="selected-heading" className="heading">These are some of the rooms we have designed, built and finished.</h2>
+        <p className="body-copy">Each one was made by our own team, from the carpentry and stonework to the lighting and the final polish.</p>
+      </div>
+      <div className="selected-grid">
+        {WORK.map((item, index) => {
+          const photo = getPhoto(item.id);
+          return (
+            <div className={`selected-item-${index + 1}`} key={item.id}>
+              <Link href={`/projects#${item.id}`} className="work-link">
+                <div className="work-image"><Photo photo={photo} natural sizes={item.sizes} className="w-full" /></div>
+                <div className="work-caption">
+                  <h3 className="subheading">{photo.caption}</h3>
+                  <p className="note">{item.text}</p>
+                </div>
+              </Link>
+            </div>
+          );
+        })}
+        <div className="selected-aside">
+          <Link href="/projects" className="button-outline">See all our projects</Link>
         </div>
       </div>
     </section>

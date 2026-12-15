@@ -16,18 +16,18 @@ export type NavLink = {
  * so linking to it now would scroll to nothing.
  */
 export const NAV_LINKS: NavLink[] = [
-  { label: "The Studio", href: "/about" },
-  { label: "Our Work", href: "/projects" },
+  { label: "Projects", href: "/projects" },
   { label: "Services", href: "/#services" },
   { label: "Process", href: "/#process" },
+  { label: "About", href: "/about" },
 ];
 
 /** Shorter link set for the footer. */
 export const FOOTER_LINKS: NavLink[] = [
   { label: "Projects", href: "/projects" },
   { label: "Services", href: "/#services" },
-  { label: "About", href: "/about" },
   { label: "Process", href: "/#process" },
+  { label: "About", href: "/about" },
   { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
 ];

@@ -1,7 +1,7 @@
 import { cx } from "@/lib/cx";
 
 const inputClass =
-  "w-full border-b border-beige bg-transparent py-3 text-charcoal placeholder:text-charcoal-soft/50 focus:border-bronze focus:outline-none transition-colors duration-300";
+  "w-full border-b border-ink-soft bg-transparent py-3 text-ink placeholder:text-ink-soft focus:border-bronze focus:outline-none transition-colors duration-300";
 
 type BaseProps = {
   label: string;
@@ -21,8 +21,7 @@ type FormFieldProps =
   | (BaseProps & { as: "file"; accept?: string });
 
 /**
- * Flat underline-style field (no boxed/rounded input chrome, per the
- * design system) shared by the Contact and Careers forms. Polymorphic
+ * Flat underline-style field (no boxed or rounded input chrome) shared by the Contact and Careers forms. Polymorphic
  * over input/textarea/select/file rather than four near-duplicate
  * components.
  */
@@ -31,14 +30,9 @@ export function FormField(props: FormFieldProps) {
 
   return (
     <label htmlFor={name} className={cx("form-field flex flex-col gap-2", className)}>
-      <span className="eyebrow">
+      <span className="field-label">
         {label}
-        {required && (
-          <span aria-hidden="true" className="text-bronze">
-            {" "}
-            *
-          </span>
-        )}
+        {required && <span className="text-ink-soft"> (required)</span>}
       </span>
 
       {props.as === "textarea" ? (
@@ -76,7 +70,7 @@ export function FormField(props: FormFieldProps) {
           accept={props.accept}
           className={cx(
             inputClass,
-            "text-sm text-charcoal-soft file:mr-4 file:border file:border-bronze file:bg-transparent file:px-4 file:py-2 file:text-sm file:text-bronze file:transition-colors file:duration-300 hover:file:bg-bronze hover:file:text-ivory"
+            "text-ink-soft file:mr-4 file:border file:border-ink file:bg-transparent file:px-4 file:py-2 file:text-ink file:transition-colors file:duration-300 hover:file:bg-ink hover:file:text-paper"
           )}
         />
       ) : (

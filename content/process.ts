@@ -1,41 +1,36 @@
 export type ProcessStage = {
-  index: string;
   title: string;
   description: string;
 };
 
 /**
- * The four-stage "Work Process" published on the live site's Home and
- * About pages. Descriptions follow the live copy closely, edited only for
- * grammar and length.
- *
- * This replaces an earlier five-stage sequence (Discover / Design / Plan /
- * Execute / Deliver) that was written for the redesign before the real
- * process was available — KMD describes four stages, not five.
+ * The six stages from KMD's 2026 company profile ("From brief to
+ * handover", page 8), written out as full sentences. They replace the
+ * older four-stage process from the live site.
  */
 export const PROCESS: ProcessStage[] = [
   {
-    index: "01",
-    title: "Meet",
-    description:
-      "We start by understanding your vision, needs and expectations. Talking directly gives us the insight to lay the foundation for a personal design journey.",
+    title: "Consult and brief",
+    description: "We learn about your lifestyle or brand, your budget and your timeline, and we study the site in detail.",
   },
   {
-    index: "02",
-    title: "Discuss",
-    description:
-      "We work closely with you to refine ideas, suggest solutions and align on the goals of the project — keeping communication clear so every detail matches both the vision and how the space needs to work.",
+    title: "Design and drawings",
+    description: "We prepare concepts, soft drawings and working drawings together with you and your designer.",
   },
   {
-    index: "03",
-    title: "Design",
-    description:
-      "We translate the ideas into detailed drawings and 3D visualisations, balancing creativity with practicality so the result is as workable as it is beautiful.",
+    title: "Materials and finishes",
+    description: "You approve samples of the veneers, stone, metal, fabric and hardware before anything is made.",
   },
   {
-    index: "04",
-    title: "Implement",
-    description:
-      "We execute the project on site — from carpentry through to the finishing touches — with close attention to craftsmanship and delivery.",
+    title: "Factory manufacturing",
+    description: "Furniture, wardrobes and partitions are made in our 14,000 sq ft factory in Kandivali West, Mumbai.",
+  },
+  {
+    title: "Site execution",
+    description: "Our project managers run the civil, MEP, false ceiling, carpentry and finishing work on site.",
+  },
+  {
+    title: "Quality check and handover",
+    description: "We check the work at several stages, close every snag and hand the space over on time.",
   },
 ];

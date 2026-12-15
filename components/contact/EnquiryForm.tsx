@@ -66,7 +66,7 @@ export function EnquiryForm() {
 
   return (
     <form ref={formRef} action={formAction} onSubmit={onSubmit} className="enquiry-form flex flex-col gap-10">
-      <div className="enquiry-intro"><span className="eyebrow">Tell us what you have in mind</span><p>Share a few details about your space, your plans, and what matters to you.</p></div>
+      <div><h2 className="subheading">Send a project enquiry</h2><p className="note mt-2">Share a few details about your space, your plans and what matters to you.</p></div>
       {/* Spam trap: invisible to people, irresistible to bots. */}
       <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
         <label>
@@ -86,29 +86,29 @@ export function EnquiryForm() {
           className="sm:col-span-2"
         />
         <FormField
-          label="Project Location"
+          label="Project location"
           name="projectLocation"
           placeholder="e.g. Bandra West, Mumbai"
         />
         <FormField
           as="select"
-          label="Project Type"
+          label="Project type"
           name="projectType"
           placeholder="Select a project type"
           options={PROJECT_TYPE_OPTIONS}
         />
         <FormField
-          label="Approximate Area"
+          label="Approximate area"
           name="approximateArea"
           placeholder="e.g. 1,200 sq ft"
         />
         <FormField
-          label="Estimated Budget"
+          label="Estimated budget"
           name="estimatedBudget"
           placeholder="Optional"
         />
         <FormField
-          label="Expected Start Date"
+          label="Expected start date"
           name="expectedStartDate"
           type="date"
           className="sm:col-span-2"
@@ -125,18 +125,8 @@ export function EnquiryForm() {
       />
 
       <div className="flex flex-col gap-4">
-        <button
-          type="submit"
-          disabled={pending}
-          className="group button-primary"
-        >
-          {pending ? "Sending your enquiry…" : state.status === "success" ? "Enquiry sent ✓" : "Send Project Enquiry"}
-          <span
-            aria-hidden="true"
-            className="transition-transform duration-300 group-hover:translate-x-1"
-          >
-            →
-          </span>
+        <button type="submit" disabled={pending} className="button w-fit">
+          {pending ? "Sending your enquiry…" : state.status === "success" ? "Enquiry sent" : "Send project enquiry"}
         </button>
 
         <div
@@ -151,7 +141,7 @@ export function EnquiryForm() {
           <div
             className={cx(
               "flex items-start gap-3 border p-5 text-sm",
-              pending ? "border-bronze/30 bg-ivory text-charcoal" : state.status === "error" ? "border-red-800/25 bg-red-50 text-red-950" : "border-green-800/25 bg-green-50 text-green-950"
+              pending ? "border-rule bg-paper text-ink" : state.status === "error" ? "border-red-800/25 bg-red-50 text-red-950" : "border-green-800/25 bg-green-50 text-green-950"
             )}
           >
             {pending ? <LoaderCircle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 motion-safe:animate-spin" /> : state.status === "success" ? <CheckCircle2 aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" /> : <AlertCircle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />}

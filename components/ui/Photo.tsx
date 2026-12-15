@@ -40,7 +40,7 @@ export function Photo({
 }) {
   return (
     <div
-      className={cx("photo-frame relative overflow-hidden bg-offwhite", className)}
+      className={cx("photo-frame relative overflow-hidden", className)}
       style={natural ? { aspectRatio: `${photo.width} / ${photo.height}` } : undefined}
     >
       <Image
