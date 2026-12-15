@@ -15,17 +15,10 @@ const MAX_LENGTH = 200;
 const MAX_MESSAGE_LENGTH = 5000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// A CV is accepted by its first bytes as well as its name, so a file of
-// another kind renamed to .pdf is refused.
-const CV_TYPES = [
-  { extension: ".pdf", contentType: "application/pdf", signature: [0x25, 0x50, 0x44, 0x46] },
-  {
-    extension: ".docx",
-    contentType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    signature: [0x50, 0x4b, 0x03, 0x04],
-  },
-  { extension: ".doc", contentType: "application/msword", signature: [0xd0, 0xcf, 0x11, 0xe0] },
-];
+// CVs must be PDFs. A file is checked by its first bytes ("%PDF") as well
+// as its name, so a file of another kind renamed to .pdf is refused.
+const PDF_SIGNATURE = [0x25, 0x50, 0x44, 0x46];
+const NOT_PDF = "Your CV must be a PDF file. Please save it as a PDF and choose it again.";
 
 const SUCCESS = "Thank you — we've received your application and will be in touch.";
 const FALLBACK = `Sorry — your application couldn't be sent just now. Please email your CV to ${SITE_CONTACT.email}.`;
@@ -75,18 +68,14 @@ export async function submitApplication(
       };
     }
     const content = Buffer.from(await file.arrayBuffer());
-    const fileName = file.name.toLowerCase();
-    const type = CV_TYPES.find(
-      (candidate) =>
-        fileName.endsWith(candidate.extension) &&
-        candidate.signature.every((byte, index) => content[index] === byte)
-    );
-    if (!type) {
-      return { status: "error", message: "Your CV must be a PDF or Word file (.pdf, .doc or .docx)." };
+    const isPdf =
+      file.name.toLowerCase().endsWith(".pdf") && PDF_SIGNATURE.every((byte, index) => content[index] === byte);
+    if (!isPdf) {
+      return { status: "error", message: NOT_PDF };
     }
     // Named after the applicant rather than trusting the uploaded file name.
     const person = application.name.replace(/[^\p{L}\p{N} .-]/gu, "").trim().slice(0, 80) || "Applicant";
-    cv = { filename: `${person} CV${type.extension}`, content, contentType: type.contentType };
+    cv = { filename: `${person} CV.pdf`, content, contentType: "application/pdf" };
   }
 
   const result = await deliverApplication(application, cv);
