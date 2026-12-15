@@ -22,8 +22,8 @@ human decision are all in [`../MIGRATION-NOTES.md`](../MIGRATION-NOTES.md).
 | `projects.ts` | `GALLERY`, `GALLERY_CATEGORIES`, `getPhoto()` | 46 photographs in six categories (website + 2026 company profile). A gallery, not named projects — see below |
 | `case-studies.ts` | `CASE_STUDIES`, `getCaseStudy()` | Empty — no real project details exist to publish |
 | `services.ts` | `SERVICES` | Real — KMD's actual three services |
-| `expertise.ts` | `CAPABILITIES`, `SECTORS` | Real — all 11 capabilities, 4 sectors |
-| `process.ts` | `PROCESS` | Real — KMD's actual four stages |
+| `expertise.ts` | `SECTORS` | Real — the 6 sectors from the profile |
+| `process.ts` | `PROCESS` | Real — the 6 stages from the profile |
 | `team.ts` | `TEAM` | Real — 3 entries, names and roles as published |
 | `testimonials.ts` | `TESTIMONIALS` | Real — 4 published quotes |
 | `clients.ts` | `CLIENTS` | Empty on purpose — the live site's logos are theme demo assets |

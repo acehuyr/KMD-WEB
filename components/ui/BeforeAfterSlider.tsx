@@ -49,9 +49,7 @@ export function BeforeAfterSlider({
           className="absolute inset-y-0 w-px bg-paper"
           style={{ left: `${value}%` }}
         >
-          <span className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-paper bg-ink text-xs text-paper">
-            ↔
-          </span>
+          <span className="absolute left-1/2 top-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 border border-paper bg-ink" />
         </div>
 
         <span className="absolute left-4 top-4 bg-ink px-2 py-1 text-sm text-paper">Before</span>
