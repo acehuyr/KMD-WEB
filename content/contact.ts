@@ -34,7 +34,7 @@ export const SITE_CONTACT: SiteContact = {
   phoneDisplay: "+91 86209 20489",
   phoneTel: "+918620920489",
   email: "info@kmdinterior.com",
-  addressLines: [`KMD Interiors Pvt. Ltd., ${OFFICE_LINES[0]}`, ...OFFICE_LINES.slice(1)],
+  addressLines: ["KMD Interiors Pvt. Ltd.", ...OFFICE_LINES],
   officeLines: OFFICE_LINES,
   addressSingleLine:
     "KMD Interiors Pvt. Ltd., Office No. 23, I Wing, Rizvi Park, Khira Nagar, Santacruz West, Mumbai",

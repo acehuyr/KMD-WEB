@@ -36,6 +36,10 @@ const LABELS: Record<keyof Enquiry, string> = {
   message: "Message",
 };
 
+// Both forms refuse a submission without consent (lib/consent.ts). Saying so
+// in the email leaves KMD a dated record of it.
+const CONSENT_ROW: [string, string] = ["Consent", "Given on the form, under the website’s privacy policy"];
+
 type Channel = { name: string; send: (enquiry: Enquiry) => Promise<void> };
 
 function env(key: string) {
@@ -71,8 +75,8 @@ function emailBody(title: string, rows: [label: string, value: string][], replyN
 
 export function buildEnquiryEmail(enquiry: Enquiry) {
   const keys = Object.keys(LABELS) as (keyof Enquiry)[];
-  const { text, html } = emailBody("New enquiry from the website", keys.map((key) => [LABELS[key], enquiry[key]]), enquiry.name);
-  const subject = `New enquiry — ${enquiry.name}${enquiry.projectType ? ` (${enquiry.projectType})` : ""}`;
+  const { text, html } = emailBody("New enquiry from the website", [...keys.map((key): [string, string] => [LABELS[key], enquiry[key]]), CONSENT_ROW], enquiry.name);
+  const subject = `New enquiry: ${enquiry.name}${enquiry.projectType ? ` (${enquiry.projectType})` : ""}`;
   return { subject, text, html };
 }
 
@@ -204,9 +208,9 @@ export async function deliverApplication(
 
   const keys = Object.keys(APPLICATION_LABELS) as (keyof Application)[];
   const rows: [string, string][] = keys.map((key) => [APPLICATION_LABELS[key], application[key]]);
-  rows.push(["CV", cv ? `Attached as ${cv.filename}` : "Not attached"]);
+  rows.push(["CV", cv ? `Attached as ${cv.filename}` : "Not attached"], CONSENT_ROW);
   const { text, html } = emailBody("New job application from the website", rows, application.name);
-  const subject = `Job application — ${application.name}${application.role ? ` (${application.role})` : ""}`;
+  const subject = `Job application: ${application.name}${application.role ? ` (${application.role})` : ""}`;
 
   try {
     await mail.transport.sendMail({

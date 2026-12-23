@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { SITE_CONTACT, SITE_CONTACT_MAPS_HREF, SITE_CONTACT_WHATSAPP_HREF } from "@/content/contact";
+import { SITE_CONTACT, SITE_CONTACT_WHATSAPP_HREF } from "@/content/contact";
 
 export function ContactDetails() {
   return (
@@ -10,12 +10,6 @@ export function ContactDetails() {
         </ContactRow>
         <ContactRow label="Email">
           <a href={`mailto:${SITE_CONTACT.email}`} className="subheading text-link w-fit">{SITE_CONTACT.email}</a>
-        </ContactRow>
-        <ContactRow label="Office">
-          <address className="subheading not-italic">
-            {SITE_CONTACT.addressLines.map((line) => <span key={line} className="block">{line}</span>)}
-          </address>
-          <a href={SITE_CONTACT_MAPS_HREF} target="_blank" rel="noopener noreferrer" className="text-link w-fit">Get directions in Google Maps</a>
         </ContactRow>
       </div>
       <a href={SITE_CONTACT_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="button-outline w-fit">Message us on WhatsApp</a>

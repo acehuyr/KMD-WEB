@@ -1,6 +1,6 @@
+import type { Metadata } from "next";
 import { About } from "@/components/home/About";
 import { Clients } from "@/components/home/Clients";
-import { Expertise } from "@/components/home/Expertise";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { FinalCta } from "@/components/home/FinalCta";
 import { Hero } from "@/components/home/Hero";
@@ -9,6 +9,8 @@ import { PhotoBoard } from "@/components/home/PhotoBoard";
 import { Process } from "@/components/home/Process";
 import { Services } from "@/components/home/Services";
 import { Testimonials } from "@/components/home/Testimonials";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /**
  * The homepage. Each screen draws its photographs from one tone family:
@@ -25,7 +27,6 @@ export default function Home() {
       <Services />
       <Process />
       <Philosophy />
-      <Expertise />
       <Clients />
       <Testimonials />
       <FinalCta />

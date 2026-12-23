@@ -1,9 +1,10 @@
 "use client";
 
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from "react";
+import { ConsentField } from "@/components/forms/ConsentField";
 import { FormField } from "@/components/forms/FormField";
+import { FormStatus } from "@/components/forms/FormStatus";
 import { submitApplication, type ApplicationFormState } from "@/app/careers/actions";
-import { cx } from "@/lib/cx";
 import { CV_ACCEPT, CV_MAX_BYTES, CV_MAX_MB } from "@/lib/cv-upload";
 import { SITE_CONTACT } from "@/content/contact";
 
@@ -45,6 +46,7 @@ export function ApplicationForm() {
     initialState
   );
   const formRef = useRef<HTMLFormElement>(null);
+  const feedbackRef = useRef<HTMLDivElement>(null);
   const [readError, setReadError] = useState("");
 
   // React resets a form after every action, which would wipe the
@@ -83,6 +85,12 @@ export function ApplicationForm() {
     if (state.status === "success") formRef.current?.reset();
   }, [state]);
 
+  useEffect(() => {
+    if (state.status === "idle" && !readError) return;
+    feedbackRef.current?.focus({ preventScroll: true });
+    feedbackRef.current?.scrollIntoView({ behavior: "instant", block: "nearest" });
+  }, [state, readError]);
+
   return (
     <form ref={formRef} action={formAction} onSubmit={onSubmit} onChange={checkCv} className="flex flex-col gap-10">
       {/* Spam trap: invisible to people, irresistible to bots. */}
@@ -93,9 +101,9 @@ export function ApplicationForm() {
         </label>
       </div>
       <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
-        <FormField label="Name" name="name" required placeholder="Your full name" />
-        <FormField label="Email" name="email" type="email" required placeholder="you@email.com" />
-        <FormField label="Phone" name="phone" type="tel" required placeholder="+91" />
+        <FormField label="Name" name="name" autoComplete="name" required placeholder="Your full name" />
+        <FormField label="Email" name="email" type="email" autoComplete="email" required placeholder="you@email.com" />
+        <FormField label="Phone" name="phone" type="tel" autoComplete="tel" required placeholder="+91" />
         <FormField
           label="Role you are interested in"
           name="role"
@@ -119,25 +127,23 @@ export function ApplicationForm() {
         label="Message"
         name="message"
         rows={5}
-        placeholder="Tell us a bit about yourself and why you'd like to join KMD Interiors Pvt. Ltd."
+        placeholder="The work you have done and the work you would like to do."
       />
 
-      <div className="flex flex-col gap-4">
+      <ConsentField>I agree that KMD Interiors may keep these details and my CV to consider me for current and future roles.</ConsentField>
+
+      <div className="flex flex-col gap-6">
         <button type="submit" disabled={pending} className="button w-fit">
           {pending ? "Sending…" : "Submit application"}
         </button>
 
-        {feedback.message && (
-          <p
-            aria-live="polite"
-            className={cx(
-              "text-sm",
-              feedback.status === "error" ? "text-bronze" : "text-ink-soft"
-            )}
-          >
-            {feedback.message}
-          </p>
-        )}
+        <FormStatus
+          ref={feedbackRef}
+          tone={pending ? "pending" : feedback.status === "idle" ? "none" : feedback.status}
+          title={pending ? "Sending your application" : feedback.status === "success" ? "Your application has been sent" : "Your application has not been sent"}
+        >
+          {pending ? "Please wait while your details and CV upload. You don’t need to press the button again." : feedback.message}
+        </FormStatus>
       </div>
     </form>
   );

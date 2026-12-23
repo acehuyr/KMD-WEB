@@ -109,7 +109,7 @@ export function PhotoBoard() {
   return (
     <section className="section border-t border-rule" aria-labelledby="board-heading">
       <div className="wrapper section-head">
-        <h2 id="board-heading" className="heading" data-reveal="words"><SplitWords text="These rooms show how we work with daylight, white marble and pale timber." /></h2>
+        <h2 id="board-heading" className="heading" data-reveal="words"><SplitWords text="Daylight, white marble and pale timber" /></h2>
         <p className="body-copy" data-reveal="fade">Move across the board with your mouse or finger to look around, and select a photograph to see it in the projects gallery.</p>
       </div>
       <div ref={viewportRef} className="board-viewport">

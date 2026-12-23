@@ -1,6 +1,7 @@
 "use server";
 
 import { SITE_CONTACT } from "@/content/contact";
+import { CONSENT_MISSING, hasConsent } from "@/lib/consent";
 import { CV_MAX_BYTES, CV_MAX_MB } from "@/lib/cv-upload";
 import { deliverApplication, type Application, type Attachment } from "@/lib/enquiry-delivery";
 
@@ -20,8 +21,8 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PDF_SIGNATURE = [0x25, 0x50, 0x44, 0x46];
 const NOT_PDF = "Your CV must be a PDF file. Please save it as a PDF and choose it again.";
 
-const SUCCESS = "Thank you — we've received your application and will be in touch.";
-const FALLBACK = `Sorry — your application couldn't be sent just now. Please email your CV to ${SITE_CONTACT.email}.`;
+const SUCCESS = "Thank you. We've received your application and will be in touch.";
+const FALLBACK = `Sorry, your application couldn't be sent just now. Please email your CV to ${SITE_CONTACT.email}.`;
 
 /**
  * Validates a job application and emails it to the studio with the CV
@@ -48,6 +49,9 @@ export async function submitApplication(
   if (REQUIRED_FIELDS.some((field) => application[field] === "")) {
     return { status: "error", message: "Please fill in your name, email and phone number." };
   }
+  if (!hasConsent(formData)) {
+    return { status: "error", message: CONSENT_MISSING };
+  }
   if (!EMAIL_PATTERN.test(application.email)) {
     return { status: "error", message: "Please check your email address." };
   }
@@ -55,7 +59,7 @@ export async function submitApplication(
     application.message.length > MAX_MESSAGE_LENGTH ||
     FIELDS.some((field) => field !== "message" && application[field].length > MAX_LENGTH)
   ) {
-    return { status: "error", message: "Some of your answers are too long — please shorten them and try again." };
+    return { status: "error", message: "Some of your answers are too long. Please shorten them and try again." };
   }
 
   let cv: Attachment | null = null;

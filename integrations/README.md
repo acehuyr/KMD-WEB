@@ -19,6 +19,10 @@ Settings live in environment variables (listed in `.env.example`):
 `.env.local` on your computer, and Vercel's Environment Variables for
 the live site.
 
+Both forms need the visitor to tick a consent box, checked again on the
+server, and every email says that consent was given. If you change where
+submissions go, update the privacy policy (`app/privacy/page.tsx`) too.
+
 ## 1. Email (info@kmdinterior.com)
 
 Enquiries arrive at **info@kmdinterior.com**, sent from that same

@@ -44,8 +44,8 @@ export type GalleryPhoto = {
  *   photo by photo; the remaining unused ones show people, repeat a room
  *   already here, are renders or too small, or credit a named developer. Captions
  *   use the profile's own titles where it gives one ("Grand Formal
- *   Living", "The Shoe Gallery"…). The one frame with a person in it was
- *   cropped to remove them. Images in the profile that are 3D renders
+ *   Living", "The Shoe Gallery"…). Two frames
+ *   with a person in them were cropped to remove them. Images in the profile that are 3D renders
  *   rather than photographs of finished work were left out. The PPTX
  *   version of the profile holds the same pictures, re-cropped and
  *   enlarged with no added detail, so the PDF originals were used.
@@ -263,7 +263,7 @@ export const GALLERY: GalleryPhoto[] = [
     alt: "Curved high-gloss wardrobes wrapping a dressing room around a stone-topped island on an LED-lit plinth, over bold marble flooring",
     caption: "Curved dressing island",
     category: "Wardrobes & dressing",
-    width: 1020,
+    width: 805,
     height: 961,
   },
   {
@@ -427,7 +427,7 @@ export const GALLERY: GalleryPhoto[] = [
     id: "residence-passages",
     src: "/projects/residence-passages.webp",
     alt: "Three residence passages side by side: a mirrored corridor lit by backlit onyx panels, a hallway lined in fluted timber, and a fluted timber screen framing an etched glass artwork",
-    caption: "Entrance passages — fluted timber, onyx and etched glass",
+    caption: "Entrance passages in fluted timber, onyx and etched glass",
     category: "Lounges, leisure & details",
     width: 1072,
     height: 566,

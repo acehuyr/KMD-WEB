@@ -18,7 +18,7 @@ human decision are all in [`../MIGRATION-NOTES.md`](../MIGRATION-NOTES.md).
 
 | File | Exports | Status |
 |---|---|---|
-| `company.ts` | `COMPANY_STORY`, `COMPANY_STORY_SHORT`, `COMPANY_STATS`, `COMPANY_QUOTE`, `COMPANY_TAGLINE`, `COMPANY_STATEMENT`, `COMPANY_PROMISE`, `COMPANY_FOOTER_NOTE` | Real — migrated from the live About/Home pages |
+| `company.ts` | `COMPANY_STORY`, `COMPANY_FACTS`, `COMPANY_FOOTER_NOTE` | Real — from the live site and the 2026 company profile |
 | `projects.ts` | `GALLERY`, `GALLERY_CATEGORIES`, `getPhoto()` | 46 photographs in six categories (website + 2026 company profile). A gallery, not named projects — see below |
 | `case-studies.ts` | `CASE_STUDIES`, `getCaseStudy()` | Empty — no real project details exist to publish |
 | `services.ts` | `SERVICES` | Real — KMD's actual three services |
@@ -46,10 +46,10 @@ matches the exported type.
   photograph in the same 4:3 frame, three to a row, in `GALLERY` order,
   so place it next to photographs of a similar brightness and warmth.
 - **Change which photos appear on the homepage** — each section names its
-  photographs by id via `getPhoto()` (e.g. the `work` list in
-  `components/home/FeaturedProjects.tsx`, `REEL` in `GalleryReel.tsx`).
-- **Update the company story or the stats** — edit `company.ts`. The
-  story feeds the About page and homepage; the stats feed both.
+  photographs by id via `getPhoto()` (e.g. the `WORK` list in
+  `components/home/FeaturedProjects.tsx`).
+- **Update the company story or the facts table** — edit `company.ts`.
+  Both appear on the About page.
 - **Update a service, capability, sector or process stage** — edit
   `services.ts`, `expertise.ts` or `process.ts`.
 - **Add/edit a testimonial** — edit `TESTIMONIALS` (`testimonials.ts`).
@@ -64,6 +64,13 @@ matches the exported type.
 - **Update phone/email/address** — edit the single `SITE_CONTACT` record
   in `contact.ts`. It's read by the Contact page, Footer and mobile nav —
   one edit updates all of them.
+
+## Privacy policy
+
+The policy lives in `app/privacy/page.tsx`, not here, because it describes
+what the code does. Update it, and `LAST_UPDATED` at the top of the file,
+in the same commit as any change to form fields, to where submissions go,
+or to cookies, analytics, embeds or hosting.
 
 ## Projects: a gallery, not a project list
 

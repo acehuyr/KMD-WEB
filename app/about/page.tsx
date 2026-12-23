@@ -1,75 +1,68 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { FinalCta } from "@/components/home/FinalCta";
 import { Photo } from "@/components/ui/Photo";
-import { Statistics } from "@/components/home/Statistics";
-import { COMPANY_STORY } from "@/content/company";
+import { COMPANY_FACTS, COMPANY_STORY } from "@/content/company";
+import { SECTORS } from "@/content/expertise";
 import { getPhoto } from "@/content/projects";
 import { TEAM } from "@/content/team";
 import { SplitWords } from "@/components/motion/SplitWords";
+import { pageMetadata } from "@/lib/page-metadata";
 
 const DESCRIPTION =
   "KMD Interiors Pvt. Ltd. is a Mumbai interior contracting firm with its own 14,000 sq ft factory, delivering luxury residences, offices and hospitality interiors for over 11 years.";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About",
   description: DESCRIPTION,
-  openGraph: {
-    title: "About | KMD Interiors Pvt. Ltd.",
-    description: DESCRIPTION,
-    images: [{ url: "/projects/residence-passages.webp", width: 1072, height: 566, alt: "Residence entrance passages finished in fluted timber, backlit onyx and etched glass" }],
-  },
-};
+  path: "/about",
+  photoId: "corridor-fitted-joinery",
+});
 
-const STORY_PHOTO = getPhoto("residence-passages");
+const STORY_PHOTO = getPhoto("corridor-fitted-joinery");
 
 export default function AboutPage() {
   return (
     <>
       <section aria-labelledby="about-heading" className="wrapper page-head">
         <h1 id="about-heading" className="display max-w-5xl" data-reveal="words-load"><SplitWords text="For over 11 years, our team has designed, made and fitted luxury interiors across India." /></h1>
-        <p className="lede" data-reveal="fade">KMD Interior works from an office, a factory and an experience centre in Mumbai, with its own craftsmen, supervisors, project managers and associated designers.</p>
+        <p className="lede" data-reveal="fade">We work from an office, a factory and an experience centre in Mumbai, with our own craftsmen, supervisors and project managers.</p>
       </section>
 
-      <section className="wrapper pb-[var(--space-section)]" aria-labelledby="story-heading">
+      <section className="wrapper story" aria-labelledby="story-heading">
         <figure>
-          <Photo photo={STORY_PHOTO} sizes="(min-width: 1500px) 1344px, calc(100vw - 48px)" natural className="w-full" />
+          <div data-reveal="photo"><Photo photo={STORY_PHOTO} eager sizes="(min-width: 768px) 45vw, calc(100vw - 48px)" natural /></div>
           <figcaption className="note mt-3">{STORY_PHOTO.caption}</figcaption>
         </figure>
-        <div className="section-head mt-16 !items-start">
-          <h2 id="story-heading" className="heading" data-reveal="words"><SplitWords text="Carpentry is where the firm began, and it is still the craft at the centre of every project." /></h2>
+        <div className="story-copy">
+          <h2 id="story-heading" className="heading" data-reveal="words"><SplitWords text="Carpentry came first." /></h2>
           <div className="body-copy">
             {COMPANY_STORY.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
+          <dl className="facts">
+            {COMPANY_FACTS.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+          </dl>
         </div>
       </section>
 
-      <Statistics />
+      <section aria-labelledby="sectors-heading" className="band-dark section">
+        <div className="wrapper sectors">
+          <h2 id="sectors-heading" className="body-copy">What we build</h2>
+          <ul>{SECTORS.map((sector) => <li key={sector}>{sector}</li>)}</ul>
+        </div>
+      </section>
 
       {/* Portrait and message from the 2026 company profile (page 79), quoted as written. */}
-      <section aria-labelledby="md-heading" className="wrapper section border-t border-rule">
-        <div className="quote-grid">
-          <Image src="/brand/manish-suthar.webp" width={960} height={960} alt="Manish Suthar, Managing Director and CEO of KMD Interiors, seated at his desk" sizes="(min-width: 768px) 30vw, 70vw" className="w-full max-w-sm" />
-          <figure data-reveal="fade">
-            <h2 id="md-heading" className="sr-only">A message from our managing director</h2>
-            <blockquote>
-              <p>“Earning the respect and support of our clients has been a lifelong endeavour. Our team is dedicated to superior workmanship that fulfils every client’s vision. We look forward to being associated with you.”</p>
-            </blockquote>
-            <figcaption className="note">Manish Suthar, Managing Director and CEO</figcaption>
-          </figure>
+      <section aria-labelledby="team-heading" className="wrapper section people">
+        <h2 id="team-heading" className="sr-only">The people who lead KMD</h2>
+        <Image src="/brand/manish-suthar.webp" width={960} height={960} alt="Manish Suthar, Managing Director and CEO of KMD Interiors, seated at his desk" sizes="(min-width: 768px) 25vw, 60vw" className="people-portrait" />
+        <div>
+          <blockquote className="pull-quote" data-reveal="fade">
+            <p>“Earning the respect and support of our clients has been a lifelong endeavour. Our team is dedicated to superior workmanship that fulfils every client’s vision. We look forward to being associated with you.”</p>
+          </blockquote>
+          <ul className="people-list">
+            {TEAM.map((member) => <li key={member.name}><span className="subheading">{member.name}</span> <span className="note">{member.role}</span></li>)}
+          </ul>
         </div>
-      </section>
-
-      <section aria-labelledby="team-heading" className="wrapper section border-t border-rule">
-        <h2 id="team-heading" className="heading mb-12" data-reveal="words"><SplitWords text="Three people lead our design, projects and the company as a whole." /></h2>
-        <ul className="sector-list">
-          {TEAM.map((member) => (
-            <li key={member.name}>
-              <h3 className="subheading">{member.name}</h3>
-              <p className="body-copy">{member.role}</p>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <FinalCta />

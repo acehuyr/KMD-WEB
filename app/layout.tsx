@@ -4,6 +4,7 @@ import Script from "next/script";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { SITE_URL } from "@/lib/page-metadata";
 import "./globals.css";
 
 // Chosen by the client from three previews: Marcellus, lettering based on
@@ -20,18 +21,20 @@ const mulish = Mulish({
   subsets: ["latin"],
 });
 
+const SITE_TITLE = "KMD Interiors Pvt. Ltd. | Interior design and contracting in Mumbai";
+
 const SITE_DESCRIPTION =
   "KMD Interiors Pvt. Ltd. designs, makes and finishes luxury interiors from its own factory in Mumbai: interior design, turnkey contracting and custom carpentry, delivered by one team for over 11 years.";
 
 /**
- * metadataBase is the domain the new site will replace the current one
- * on. [CONFIRM: change this if the redesign launches on a different
+ * SITE_URL (lib/page-metadata.ts) is the domain the new site will replace
+ * the current one on. [CONFIRM: change this if the redesign launches on a different
  * domain] — relative OG image URLs are resolved against it.
  */
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kmdinterior.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "KMD Interiors Pvt. Ltd. — Interior Design & Turnkey Contracting, Mumbai",
+    default: SITE_TITLE,
     template: "%s | KMD Interiors Pvt. Ltd.",
   },
   description: SITE_DESCRIPTION,
@@ -39,7 +42,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "KMD Interiors Pvt. Ltd.",
     locale: "en_IN",
-    title: "KMD Interiors Pvt. Ltd. — Interior Design & Turnkey Contracting, Mumbai",
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [
       {

@@ -1,12 +1,14 @@
 import { cx } from "@/lib/cx";
 
 const inputClass =
-  "w-full border-b border-ink-soft bg-transparent py-3 text-ink placeholder:text-ink-soft focus:border-bronze focus:outline-none transition-colors duration-300";
+  "w-full border-b border-ink-soft bg-transparent py-3 text-ink placeholder:text-ink-soft focus:border-bronze focus:shadow-[0_1px_0_var(--bronze)] focus:outline-none transition-[border-color,box-shadow] duration-200";
 
 type BaseProps = {
   label: string;
   name: string;
   required?: boolean;
+  /** Lets browsers fill in details the visitor has saved. */
+  autoComplete?: string;
   className?: string;
 };
 
@@ -26,7 +28,7 @@ type FormFieldProps =
  * components.
  */
 export function FormField(props: FormFieldProps) {
-  const { label, name, required, className } = props;
+  const { label, name, required, autoComplete, className } = props;
 
   return (
     <label htmlFor={name} className={cx("form-field flex flex-col gap-2", className)}>
@@ -42,7 +44,7 @@ export function FormField(props: FormFieldProps) {
           required={required}
           placeholder={props.placeholder}
           rows={props.rows ?? 5}
-          className={cx(inputClass, "resize-none")}
+          className={cx(inputClass, "resize-y")}
         />
       ) : props.as === "select" ? (
         <select
@@ -78,6 +80,7 @@ export function FormField(props: FormFieldProps) {
           id={name}
           name={name}
           type={props.type ?? "text"}
+          autoComplete={autoComplete}
           required={required}
           placeholder={props.placeholder}
           className={inputClass}
