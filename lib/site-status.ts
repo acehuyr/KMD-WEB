@@ -5,13 +5,12 @@
  * offline page (lib/offline-page.ts) and an HTTP 503, so visitors see a
  * holding page and search engines know the outage is temporary.
  *
- * To bring the site back online, either:
- *   - set SITE_OFFLINE_DEFAULT below to `false` and redeploy, or
- *   - set the SITE_OFFLINE environment variable to "false" on the host
- *     (e.g. Vercel → Settings → Environment Variables) and redeploy —
- *     no code change needed. "true" forces the site offline the same way.
+ * The site is online by default. To take it offline, set the SITE_OFFLINE
+ * environment variable to "true" on the host (Vercel → Settings →
+ * Environment Variables) and redeploy; no code change is needed. Remove
+ * the variable, or set it to "false", and redeploy to bring it back.
  */
-const SITE_OFFLINE_DEFAULT = true;
+const SITE_OFFLINE_DEFAULT = false;
 
 export function isSiteOffline(): boolean {
   const override = process.env.SITE_OFFLINE?.trim().toLowerCase();

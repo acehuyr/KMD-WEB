@@ -7,12 +7,14 @@ firm in Mumbai. Built with Next.js 16, React 19 and Tailwind CSS 4.
 
 ```bash
 npm install
-SITE_OFFLINE=false npm run dev
+npm run dev
 ```
 
-Then open <http://localhost:3000>. Without `SITE_OFFLINE=false` every page
-shows the maintenance page, because the site is currently switched off in
-`lib/site-status.ts`. That file explains how to bring it back.
+Then open <http://localhost:3000>.
+
+To take the site offline, set the environment variable `SITE_OFFLINE=true`
+in Vercel and redeploy. Every page then shows the maintenance page.
+`lib/site-status.ts` has the details.
 
 Before committing, run `npm run lint` and `npm run build`.
 
