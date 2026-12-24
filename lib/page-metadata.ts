@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { getPhoto } from "@/content/projects";
 
-export const SITE_URL = "https://kmdinterior.com";
+/** The address the live domain settles on: kmdinterior.com redirects to www. */
+export const SITE_URL = "https://www.kmdinterior.com";
 
 /**
  * Title, description, canonical URL and social card for one page. Pages
