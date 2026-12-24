@@ -4,7 +4,7 @@ export function OpenPositions() {
   if (OPENINGS.length === 0) {
     return (
       <p className="body-copy">
-        There are no open positions listed right now. Send your CV below and we will keep it on file for future roles.
+        We have no open positions listed at the moment. Send us your CV anyway: we will keep it on file and contact you when a suitable role opens.
       </p>
     );
   }

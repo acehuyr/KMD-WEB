@@ -34,7 +34,8 @@ export function Hero() {
   }, [active, paused, hidden]);
 
   return (
-    <section className="wrapper" aria-labelledby="hero-heading">
+    <section className="hero" aria-labelledby="hero-heading">
+      <div className="wrapper">
       <div className="hero-top">
         <h1 id="hero-heading" className="display" data-reveal="words-load"><SplitWords text="We design, make and finish luxury interiors from our own factory in Mumbai." /></h1>
         <div data-reveal="fade">
@@ -48,7 +49,7 @@ export function Hero() {
       <div className="hero-frame" role="group" aria-roledescription="slideshow" aria-label="Photographs of a finished apartment">
         {SLIDES.map((photo, index) => (
           <div key={photo.id} className={index === active ? "hero-slide is-active" : "hero-slide"} aria-hidden={index !== active}>
-            <Photo photo={photo} eager={index === 0} sizes="(min-width: 1500px) 1344px, calc(100vw - 48px)" className="h-full w-full" />
+            <Photo photo={photo} eager={index === 0} sizes="(min-width: 1024px) 100vw, calc(100vw - 48px)" className="h-full w-full" />
           </div>
         ))}
       </div>
@@ -57,6 +58,7 @@ export function Hero() {
         <button type="button" className="hero-toggle" onClick={() => setPaused(!paused)}>
           {paused ? "Play slideshow" : "Pause slideshow"}
         </button>
+      </div>
       </div>
     </section>
   );

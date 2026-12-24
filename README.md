@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KMD Interiors website
 
-## Getting Started
+The website of KMD Interiors Pvt. Ltd., an interior design and contracting
+firm in Mumbai. Built with Next.js 16, React 19 and Tailwind CSS 4.
 
-First, run the development server:
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open <http://localhost:3000>.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To take the site offline, set the environment variable `SITE_OFFLINE=true`
+in Vercel and redeploy. Every page then shows the maintenance page.
+`lib/site-status.ts` has the details.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Before committing, run `npm run lint` and `npm run build`.
 
-## Learn More
+## Where things are
 
-To learn more about Next.js, take a look at the following resources:
+| Path | What it holds |
+|---|---|
+| `app/` | Pages, and the server actions behind the two forms |
+| `components/` | Page sections and shared parts |
+| `content/` | All editable text, photographs and contact details ([guide](content/README.md)) |
+| `integrations/` | Setting up form email and the enquiries sheet ([guide](integrations/README.md)) |
+| `app/privacy/page.tsx` | The privacy policy. Update it with any change to how personal information is handled |
+| `MIGRATION-NOTES.md` | What came from the old site, and what still needs a decision |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The design rules are in `.claude/skills/kmd-interior-design/SKILL.md`.

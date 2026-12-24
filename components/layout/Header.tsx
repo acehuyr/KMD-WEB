@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Menu } from "lucide-react";
 import { NAV_LINKS } from "@/lib/nav-links";
+import { RouteProgress } from "@/components/motion/RouteProgress";
 import { Logo } from "./Logo";
 import { NavLink } from "./NavLink";
 import { MobileMenu } from "./MobileMenu";
@@ -43,6 +44,7 @@ export function Header() {
           </button>
         </div>
       </div>
+      <RouteProgress />
       <MobileMenu id="mobile-menu" isOpen={isMenuOpen} onClose={closeMenu} />
     </header>
   );

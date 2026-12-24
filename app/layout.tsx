@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Marcellus, Mulish } from "next/font/google";
-import Script from "next/script";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { Opening } from "@/components/motion/Opening";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { SITE_URL } from "@/lib/page-metadata";
 import "./globals.css";
 
 // Chosen by the client from three previews: Marcellus, lettering based on
@@ -20,18 +22,20 @@ const mulish = Mulish({
   subsets: ["latin"],
 });
 
+const SITE_TITLE = "KMD Interiors Pvt. Ltd. | Interior design and contracting in Mumbai";
+
 const SITE_DESCRIPTION =
   "KMD Interiors Pvt. Ltd. designs, makes and finishes luxury interiors from its own factory in Mumbai: interior design, turnkey contracting and custom carpentry, delivered by one team for over 11 years.";
 
 /**
- * metadataBase is the domain the new site will replace the current one
- * on. [CONFIRM: change this if the redesign launches on a different
+ * SITE_URL (lib/page-metadata.ts) is the domain the new site will replace
+ * the current one on. [CONFIRM: change this if the redesign launches on a different
  * domain] — relative OG image URLs are resolved against it.
  */
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kmdinterior.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "KMD Interiors Pvt. Ltd. — Interior Design & Turnkey Contracting, Mumbai",
+    default: SITE_TITLE,
     template: "%s | KMD Interiors Pvt. Ltd.",
   },
   description: SITE_DESCRIPTION,
@@ -39,7 +43,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "KMD Interiors Pvt. Ltd.",
     locale: "en_IN",
-    title: "KMD Interiors Pvt. Ltd. — Interior Design & Turnkey Contracting, Mumbai",
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [
       {
@@ -52,13 +56,23 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+// Marks that scripts run, and whether to play the opening (components/motion/
+// Opening.tsx): only on arriving at the homepage itself, with motion allowed.
+const ARRIVAL_SCRIPT = `(function(){var c=document.documentElement.classList,n=performance.getEntriesByType("navigation")[0];c.add("js");if(location.pathname==="/"&&!location.hash&&!(n&&n.type==="back_forward")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("opening-on")})()`;
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // Scripts run only with this request's one-time code (proxy.ts). Reading it
+  // here also makes every page render per request, which the code depends on.
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
   return (
     // suppressHydrationWarning: the inline script adds the "js" class before React hydrates.
     <html lang="en" className={`${marcellus.variable} ${mulish.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
-        {/* Reveal animations only hide content once this class is set, so the page reads fine without scripts. */}
-        <Script id="js-class" strategy="beforeInteractive">{"document.documentElement.classList.add('js')"}</Script>
+        {/* Animated layouts apply only once this class is set, so the page reads fine without scripts. A plain
+            inline script, because next/script would run it after the first paint and the page would shift. */}
+        <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: ARRIVAL_SCRIPT }} />
+        <Opening />
         <a href="#main-content" className="skip-link">Skip to content</a>
         <Header />
         <main id="main-content" className="flex-1">{children}</main>

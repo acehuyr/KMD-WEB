@@ -39,7 +39,10 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <p>© {year} KMD Interiors Pvt. Ltd. All rights reserved.</p>
-          <a href="#main-content">Back to the top</a>
+          <div className="flex flex-wrap gap-x-8 gap-y-2">
+            <Link href="/privacy">Privacy policy</Link>
+            <a href="#main-content">Back to the top</a>
+          </div>
         </div>
       </div>
     </footer>

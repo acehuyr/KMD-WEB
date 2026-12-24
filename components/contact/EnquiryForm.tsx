@@ -1,10 +1,10 @@
 "use client";
 
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from "react";
-import { CheckCircle2, AlertCircle, LoaderCircle } from "lucide-react";
+import { ConsentField } from "@/components/forms/ConsentField";
 import { FormField } from "@/components/forms/FormField";
+import { FormStatus } from "@/components/forms/FormStatus";
 import { submitEnquiry, type EnquiryFormState } from "@/app/contact/actions";
-import { cx } from "@/lib/cx";
 import { SITE_CONTACT } from "@/content/contact";
 
 const PROJECT_TYPE_OPTIONS = [
@@ -66,7 +66,7 @@ export function EnquiryForm() {
 
   return (
     <form ref={formRef} action={formAction} onSubmit={onSubmit} className="enquiry-form flex flex-col gap-10">
-      <div><h2 className="subheading">Send a project enquiry</h2><p className="note mt-2">Share a few details about your space, your plans and what matters to you.</p></div>
+      <div><h2 className="subheading">Send a project enquiry</h2><p className="note mt-2">Only your name, phone, email and message are needed. The rest helps us give you a better first answer.</p></div>
       {/* Spam trap: invisible to people, irresistible to bots. */}
       <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
         <label>
@@ -75,12 +75,13 @@ export function EnquiryForm() {
         </label>
       </div>
       <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
-        <FormField label="Name" name="name" required placeholder="Your full name" />
-        <FormField label="Phone" name="phone" type="tel" required placeholder="+91" />
+        <FormField label="Name" name="name" autoComplete="name" required placeholder="Your full name" />
+        <FormField label="Phone" name="phone" type="tel" autoComplete="tel" required placeholder="+91" />
         <FormField
           label="Email"
           name="email"
           type="email"
+          autoComplete="email"
           required
           placeholder="you@email.com"
           className="sm:col-span-2"
@@ -124,34 +125,20 @@ export function EnquiryForm() {
         placeholder="Tell us about your space and what you're planning."
       />
 
-      <div className="flex flex-col gap-4">
+      <ConsentField>I agree that KMD Interiors may use these details to answer my enquiry.</ConsentField>
+
+      <div className="flex flex-col gap-6">
         <button type="submit" disabled={pending} className="button w-fit">
-          {pending ? "Sending your enquiry…" : state.status === "success" ? "Enquiry sent" : "Send project enquiry"}
+          {pending ? "Sending your enquiry…" : "Send project enquiry"}
         </button>
 
-        <div
+        <FormStatus
           ref={feedbackRef}
-          tabIndex={-1}
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-          className="outline-none"
+          tone={pending ? "pending" : state.status === "idle" ? "none" : state.status}
+          title={pending ? "Sending your enquiry" : state.status === "success" ? "Your enquiry has been sent" : "Your enquiry has not been sent"}
         >
-        {(pending || state.message) && (
-          <div
-            className={cx(
-              "flex items-start gap-3 border p-5 text-sm",
-              pending ? "border-rule bg-paper text-ink" : state.status === "error" ? "border-red-800/25 bg-red-50 text-red-950" : "border-green-800/25 bg-green-50 text-green-950"
-            )}
-          >
-            {pending ? <LoaderCircle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 motion-safe:animate-spin" /> : state.status === "success" ? <CheckCircle2 aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" /> : <AlertCircle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />}
-            <div>
-              <p className="font-semibold">{pending ? "Sending your enquiry" : state.status === "success" ? "Your enquiry has been sent" : "Please check your enquiry"}</p>
-              <p className="mt-1 leading-relaxed">{pending ? isTakingLonger ? "This is taking a little longer. Please keep this page open — we'll confirm the result here." : "Please wait while we send your details. You don't need to submit again." : state.message}</p>
-            </div>
-          </div>
-        )}
-        </div>
+          {!pending ? state.message : isTakingLonger ? "This is taking a little longer. Please keep this page open." : "Please wait a moment. You don’t need to press the button again."}
+        </FormStatus>
       </div>
     </form>
   );

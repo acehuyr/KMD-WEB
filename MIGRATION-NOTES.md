@@ -165,7 +165,8 @@ carousel is empty and the entries behind it are demo posts. So:
   (`/#services`, `/#expertise`, `/#process`); Clients was dropped from the
   nav since that section only renders once a real client list exists.
 - **Two footer links were 404s** — `/privacy` and `/terms`, on every page.
-  Removed; add the pages before linking them.
+  Removed. `/privacy` now exists and is linked again; there is still no
+  `/terms` page.
 - **Three dead `href="#"` social icons** in the footer. The live site
   links to no social profile on any page, so there was nothing to migrate.
   Removed; the icon components are kept in `components/icons/social.tsx`.
@@ -196,6 +197,12 @@ carousel is empty and the entries behind it are demo posts. So:
    years, scope and client permissions for even three or four projects
    would turn the gallery into a real portfolio with case-study pages —
    the architecture is already there and waiting.
+
+8. **Privacy policy.** `/privacy` describes what the code does, but only
+   KMD can confirm the promises in it: that requests are answered within a
+   month, that data is deleted when asked, and that Vercel and Google
+   Workspace are the only companies involved. Have a lawyer read it, and
+   ask whether a named grievance officer is needed.
 
 ## Could not verify
 

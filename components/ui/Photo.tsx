@@ -1,3 +1,6 @@
+"use client";
+
+import { useCallback, useState } from "react";
 import Image from "next/image";
 import { cx } from "@/lib/cx";
 import type { GalleryPhoto } from "@/content/projects";
@@ -17,6 +20,10 @@ import type { GalleryPhoto } from "@/content/projects";
  * `fetchPriority="high"` to move it up the queue); `preload` is ignored
  * once `loading` is set, so it is deliberately not passed alongside.
  * See node_modules/next/dist/docs/.../components/image.md §loading.
+ *
+ * Until a photograph arrives its frame breathes quietly, then the picture
+ * fades in (.photo-frame.is-loading in globals.css). Eager ones skip this,
+ * so the first photograph on a page is never held back by script.
  *
  * `quality={90}` is deliberate, and needs the matching `images.qualities`
  * entry in next.config.ts to be accepted. Next 16 optimizes to quality 75
@@ -38,9 +45,14 @@ export function Photo({
   /** Preserve the complete composition using the source photograph's ratio. */
   natural?: boolean;
 }) {
+  const [loading, setLoading] = useState(!eager);
+  const settle = () => setLoading(false);
+  // A photograph can finish before React is listening for it.
+  const check = useCallback((image: HTMLImageElement | null) => { if (image?.complete) setLoading(false); }, []);
+
   return (
     <div
-      className={cx("photo-frame relative overflow-hidden", className)}
+      className={cx("photo-frame relative overflow-hidden", loading && "is-loading", className)}
       style={natural ? { aspectRatio: `${photo.width} / ${photo.height}` } : undefined}
     >
       <Image
@@ -52,6 +64,9 @@ export function Photo({
         loading={eager ? "eager" : "lazy"}
         fetchPriority={eager ? "high" : "auto"}
         className="object-cover"
+        ref={check}
+        onLoad={settle}
+        onError={settle}
       />
     </div>
   );

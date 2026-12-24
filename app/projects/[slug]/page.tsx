@@ -21,11 +21,12 @@ export async function generateMetadata(
     return {};
   }
 
-  const title = `${study.name} | KMD Interiors Pvt. Ltd.`;
+  const title = study.name;
 
   return {
     title,
     description: study.overview,
+    alternates: { canonical: `/projects/${slug}` },
     openGraph: {
       title,
       description: study.overview,

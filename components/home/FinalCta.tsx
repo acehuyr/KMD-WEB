@@ -6,7 +6,7 @@ export function FinalCta() {
   return (
     <section className="closing wrapper section" aria-labelledby="final-cta-heading">
       <div className="closing-inner">
-        <h2 id="final-cta-heading" className="heading" data-reveal="words"><SplitWords text="Share your drawings, scope and target schedule, and we will come back with a plan." /></h2>
+        <h2 id="final-cta-heading" className="heading" data-reveal="words"><SplitWords text="Send us your drawings and dates, and we will come back with a plan." /></h2>
         <div data-reveal="fade">
           <p className="body-copy">We take on projects in India and abroad. You can call us, email us or send the enquiry form.</p>
           <div className="hero-actions">
