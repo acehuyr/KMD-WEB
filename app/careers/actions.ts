@@ -2,6 +2,7 @@
 
 import { SITE_CONTACT } from "@/content/contact";
 import { CONSENT_MISSING, hasConsent } from "@/lib/consent";
+import { sentTooOften } from "@/lib/rate-limit";
 import { CV_MAX_BYTES, CV_MAX_MB } from "@/lib/cv-upload";
 import { deliverApplication, type Application, type Attachment } from "@/lib/enquiry-delivery";
 
@@ -60,6 +61,10 @@ export async function submitApplication(
     FIELDS.some((field) => field !== "message" && application[field].length > MAX_LENGTH)
   ) {
     return { status: "error", message: "Some of your answers are too long. Please shorten them and try again." };
+  }
+
+  if (await sentTooOften()) {
+    return { status: "error", message: `You have sent several messages in the last few minutes. Please wait a little, or email ${SITE_CONTACT.email}.` };
   }
 
   let cv: Attachment | null = null;

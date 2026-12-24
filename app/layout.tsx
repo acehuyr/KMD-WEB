@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Marcellus, Mulish } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -59,14 +60,18 @@ export const metadata: Metadata = {
 // Opening.tsx): only on arriving at the homepage itself, with motion allowed.
 const ARRIVAL_SCRIPT = `(function(){var c=document.documentElement.classList,n=performance.getEntriesByType("navigation")[0];c.add("js");if(location.pathname==="/"&&!location.hash&&!(n&&n.type==="back_forward")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("opening-on")})()`;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // Scripts run only with this request's one-time code (proxy.ts). Reading it
+  // here also makes every page render per request, which the code depends on.
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
   return (
     // suppressHydrationWarning: the inline script adds the "js" class before React hydrates.
     <html lang="en" className={`${marcellus.variable} ${mulish.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
         {/* Animated layouts apply only once this class is set, so the page reads fine without scripts. A plain
             inline script, because next/script would run it after the first paint and the page would shift. */}
-        <script dangerouslySetInnerHTML={{ __html: ARRIVAL_SCRIPT }} />
+        <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: ARRIVAL_SCRIPT }} />
         <Opening />
         <a href="#main-content" className="skip-link">Skip to content</a>
         <Header />

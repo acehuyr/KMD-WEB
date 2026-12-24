@@ -2,6 +2,7 @@
 
 import { SITE_CONTACT } from "@/content/contact";
 import { CONSENT_MISSING, hasConsent } from "@/lib/consent";
+import { sentTooOften } from "@/lib/rate-limit";
 import { deliverEnquiry, type Enquiry } from "@/lib/enquiry-delivery";
 
 export type EnquiryFormState = {
@@ -64,6 +65,10 @@ export async function submitEnquiry(
     FIELDS.some((field) => field !== "message" && enquiry[field].length > MAX_LENGTH)
   ) {
     return { status: "error", message: "Some of your answers are too long. Please shorten them and try again." };
+  }
+
+  if (await sentTooOften()) {
+    return { status: "error", message: `You have sent several messages in the last few minutes. Please wait a little, or email ${SITE_CONTACT.email}.` };
   }
 
   const result = await deliverEnquiry(enquiry);
