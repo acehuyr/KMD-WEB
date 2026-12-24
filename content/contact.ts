@@ -42,28 +42,15 @@ export const SITE_CONTACT: SiteContact = {
 };
 
 /**
- * Opens Google Maps on the office building itself, not on a search.
- *
- * KMD Interiors Pvt. Ltd. has no Google Maps business listing, so searching for the
- * address text returned a results list of *other* interior firms across
- * Mumbai. This links the building the office is in — WING-I, Rizvi Park —
- * by its Maps place id (the `1s0x…:0x…` segment), with its exact pin, so it
- * always lands on that one place. If KMD later creates a Google Business
- * Profile, swap this for that listing's link.
+ * KMD's Google Maps listing ("KMD Interior", Rizvi Park), by its permanent
+ * Google id, so it opens on KMD itself with its name, rating and reviews
+ * and keeps working if the listing's name or address is edited.
  */
-/** Pin of the office building (WING-I, Rizvi Park), as Google Maps places it. */
-const OFFICE_PIN = "19.089076,72.8374007";
+const GOOGLE_LISTING_ID = "10554914163901941167";
 
-export const SITE_CONTACT_MAPS_HREF =
-  "https://www.google.com/maps/place/WING-I,+Rizvi+Park,+Khira+Nagar,+Santacruz+West,+Mumbai,+Maharashtra+400054/@19.089076,72.8374007,18z/data=!3m1!4b1!4m6!3m5!1s0x3be7c9a5af0b19e9:0x25f7f981aeb2e40a!8m2!3d19.089076!4d72.8374007!16s%2Fg%2F11bw4rjrsw";
+export const SITE_CONTACT_MAPS_HREF = `https://www.google.com/maps?cid=${GOOGLE_LISTING_ID}`;
 
-/**
- * Embedded map for the Contact page. Deliberately a bare coordinate pin:
- * Google's embed ignores any name passed to it and, given the building's
- * place id, labels the card "WING-I". Pinned by coordinates it shows the
- * pin with no card, and the site draws its own "KMD Interiors Pvt. Ltd." card on top
- * (components/contact/OfficeMap.tsx).
- */
-export const SITE_CONTACT_MAP_EMBED_SRC = `https://maps.google.com/maps?q=${OFFICE_PIN}&z=17&hl=en&output=embed`;
+/** The same listing as an embedded map, for the Contact page. */
+export const SITE_CONTACT_MAP_EMBED_SRC = `https://maps.google.com/maps?cid=${GOOGLE_LISTING_ID}&z=17&hl=en&output=embed`;
 
 export const SITE_CONTACT_WHATSAPP_HREF = `https://wa.me/${SITE_CONTACT.whatsappNumber}`;

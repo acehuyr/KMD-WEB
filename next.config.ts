@@ -18,6 +18,25 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // Pages of the old WordPress site that Google still lists or people may have
+  // saved. Its demo posts (Latin filler text) are left as "not found", so that
+  // search engines drop them.
+  async redirects() {
+    const moved: Record<string, string> = {
+      "/contact-us": "/contact",
+      "/about-us": "/about",
+      "/gallery": "/projects",
+      "/projects-:style(\\d-columns.*)": "/projects",
+      "/services": "/#services",
+      "/services-page-:number(\\d+)": "/#services",
+      "/our-services": "/#services",
+      "/our-expertise": "/#services",
+      "/expertise": "/#services",
+      "/process": "/#process",
+      "/home": "/",
+    };
+    return Object.entries(moved).map(([source, destination]) => ({ source, destination, permanent: true }));
+  },
   images: {
     /**
      * Next.js 16 defaults this to `[75]`, and the `quality` prop is
