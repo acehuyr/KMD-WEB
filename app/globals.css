@@ -35,16 +35,17 @@
 }
 
 /* Base */
-html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+/* No scroll-behavior: smooth here: it also animates the scroll when changing page or going Back, which then
+   stops in the wrong place. Links within a page glide through Lenis (components/motion/SmoothScroll.tsx). */
+html { scroll-padding-top: 96px; }
 body { background: var(--paper); color: var(--ink); font-family: var(--font-sans); font-size: 17px; line-height: 1.65; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; }
 ::selection { background: var(--ink); color: var(--paper); }
-img { transition: transform .7s cubic-bezier(.22,1,.36,1); }
+img { transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .6s ease; }
 .skip-link { position: fixed; top: -100px; left: 20px; z-index: 100; padding: 12px 20px; background: var(--ink); color: var(--paper); }
 .skip-link:focus { top: 12px; }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 
@@ -190,7 +191,7 @@ button.nav-link { font: inherit; font-size: 16px; }
   .js .walk .walk-rooms { height: calc(var(--row-h) + 40px); gap: var(--gap); margin: 0; padding: 0; overflow: visible; }
   .js .walk li.is-low { align-self: flex-end; }
   .js .walk .walk-frame { height: calc(var(--row-h) * var(--h)); width: calc(var(--row-h) * var(--h) * var(--ratio)); }
-  .js .walk .walk-frame img { transform: translateX(var(--drift, 0)) scale(1.11); transition: none; }
+  .js .walk .walk-frame img { transform: translateX(var(--drift, 0)) scale(1.11); transition: opacity .6s ease; }
   .js .walk .walk-end { width: var(--end); box-sizing: content-box; padding: 0 var(--after-end) 0 var(--before-end); }
 }
 
@@ -342,6 +343,8 @@ button.nav-link { font: inherit; font-size: 16px; }
 
 /* Photographs */
 .photo-frame { background: var(--rule); }
+/* While a photograph loads. If the page's scripts never arrive, it shows anyway after six seconds. */
+.js .photo-frame.is-loading img { opacity: 0; animation: show-late 0s linear 6s forwards; }
 
 /* Projects gallery */
 .gallery-intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 32px; padding-block: 20px 40px; border-top: 1px solid var(--rule); }
@@ -385,6 +388,8 @@ button.nav-link { font: inherit; font-size: 16px; }
 .consent input { flex-shrink: 0; width: 22px; height: 22px; margin-top: 3px; accent-color: var(--ink); }
 .form-status { padding-top: 20px; border-top: 1px solid var(--ink); max-width: 40rem; }
 .form-status p + p { margin-top: 6px; color: var(--ink-soft); }
+.form-status.is-pending { position: relative; border-color: var(--rule); overflow: hidden; }
+.form-status.is-pending::before { content: ""; position: absolute; top: 0; left: 0; width: 35%; height: 2px; background: var(--bronze); }
 .form-status.is-error { border-color: var(--brick); }
 .form-status.is-error .subheading { color: var(--brick); }
 .apply { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 48px 9%; align-items: start; }
@@ -401,6 +406,26 @@ button.nav-link { font: inherit; font-size: 16px; }
 @media (max-width: 1023px) { .office { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 767px) { .office-map { min-height: 300px; } }
 
+/* A line under the header while the next page is fetched (components/motion/RouteProgress.tsx). */
+.route-progress { position: absolute; left: 0; bottom: -1px; width: 100%; height: 2px; background: var(--bronze); transform: scaleX(.35); transform-origin: left; opacity: 0; animation: show-late 0s linear .15s forwards; }
+
+/* The opening (components/motion/Opening.tsx): 1.3s to draw the logo, then the curtain lifts. */
+.opening { display: none; }
+.opening-on .opening { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: var(--ink); pointer-events: none; animation: curtain-up .7s cubic-bezier(.7,0,.2,1) 1.35s forwards; }
+.opening svg { width: min(300px, 56vw); height: auto; overflow: visible; }
+.opening mask path { fill: none; stroke: #fff; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .6s cubic-bezier(.6,0,.2,1) .1s forwards; }
+.opening-roof { stroke-width: 26; stroke-linejoin: miter; }
+.opening mask .opening-chimney { stroke-width: 26; animation-duration: .3s; animation-delay: .5s; }
+.opening mask rect { fill: #fff; }
+.opening-window rect { opacity: 0; animation: lamp .16s ease-out .62s forwards; }
+.opening-window rect:nth-child(2) { animation-delay: .7s; }
+.opening-window rect:nth-child(4) { animation-delay: .78s; }
+.opening-window rect:nth-child(3) { animation-delay: .86s; }
+.opening-name { transform: scaleY(0); transform-box: fill-box; transform-origin: bottom; animation: settle-in .55s cubic-bezier(.22,1,.36,1) .5s forwards; }
+.opening-line { transform: scaleX(0); animation: settle-in .5s cubic-bezier(.22,1,.36,1) .75s forwards; }
+/* The first headline waits for the curtain. */
+.opening-on { --wait: 1.55s; }
+
 /*
  * Motion, adapted from the reference site
  * -----------------------------------------------------------------------
@@ -413,13 +438,16 @@ button.nav-link { font: inherit; font-size: 16px; }
 .split .wi { display: inline-block; }
 @media (prefers-reduced-motion: no-preference) {
   .page-in { animation: page-in .6s ease both; }
-  [data-reveal="words-load"] .wi { animation: word-rise 1s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--i) * 45ms + 120ms); }
+  [data-reveal="words-load"] .wi { animation: word-rise 1s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--i) * 45ms + var(--wait, 120ms)); }
   .js [data-reveal="words"] .wi { transform: translateY(110%); transition: transform 1s cubic-bezier(.22,1,.36,1) calc(var(--i) * 45ms); }
   .js [data-reveal="words"].is-revealed .wi { transform: none; }
   .js [data-reveal="fade"] { opacity: 0; transform: translateY(18px); transition: opacity .9s ease .15s, transform .9s cubic-bezier(.22,1,.36,1) .15s; }
   .js [data-reveal="fade"].is-revealed { opacity: 1; transform: none; }
   .js [data-reveal="photo"] > * { clip-path: inset(0 0 100% 0); transition: clip-path 1.1s cubic-bezier(.65,0,.2,1); }
   .js [data-reveal="photo"].is-revealed > * { clip-path: inset(0); }
+  .js .photo-frame.is-loading { animation: breathe 1.8s ease-in-out infinite alternate; }
+  .route-progress { animation: show-late 0s linear .15s forwards, creep 8s cubic-bezier(.1,.7,.2,1) .15s both; }
+  .form-status.is-pending::before { animation: to-and-fro 1.3s ease-in-out infinite alternate; }
   .mobile-menu { animation: page-in .25s ease both; }
   .mobile-menu-link { animation: menu-rise .5s cubic-bezier(.22,1,.36,1) both; }
   .mobile-menu-link:nth-child(2) { animation-delay: 40ms; }
@@ -441,3 +469,11 @@ button.nav-link { font: inherit; font-size: 16px; }
 @keyframes menu-rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes fill-word { from { opacity: .28; } }
 @keyframes open-out { to { clip-path: inset(0); } }
+@keyframes show-late { to { opacity: 1; } }
+@keyframes breathe { to { background-color: #f1f0ed; } }
+@keyframes creep { from { transform: scaleX(0); } to { transform: scaleX(.92); } }
+@keyframes to-and-fro { to { transform: translateX(186%); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes lamp { to { opacity: 1; } }
+@keyframes settle-in { to { transform: none; } }
+@keyframes curtain-up { to { transform: translateY(-100%); visibility: hidden; } }

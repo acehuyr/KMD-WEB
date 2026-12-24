@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Marcellus, Mulish } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { Opening } from "@/components/motion/Opening";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { SITE_URL } from "@/lib/page-metadata";
 import "./globals.css";
@@ -54,6 +55,10 @@ export const metadata: Metadata = {
   },
 };
 
+// Marks that scripts run, and whether to play the opening (components/motion/
+// Opening.tsx): only on arriving at the homepage itself, with motion allowed.
+const ARRIVAL_SCRIPT = `(function(){var c=document.documentElement.classList,n=performance.getEntriesByType("navigation")[0];c.add("js");if(location.pathname==="/"&&!location.hash&&!(n&&n.type==="back_forward")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("opening-on")})()`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // suppressHydrationWarning: the inline script adds the "js" class before React hydrates.
@@ -61,7 +66,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         {/* Animated layouts apply only once this class is set, so the page reads fine without scripts. A plain
             inline script, because next/script would run it after the first paint and the page would shift. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: ARRIVAL_SCRIPT }} />
+        <Opening />
         <a href="#main-content" className="skip-link">Skip to content</a>
         <Header />
         <main id="main-content" className="flex-1">{children}</main>

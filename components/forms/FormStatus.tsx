@@ -11,7 +11,7 @@ export function FormStatus({ ref, tone, title, children }: {
   return (
     <div ref={ref} tabIndex={-1} role="status" aria-live="polite" aria-atomic="true" className="outline-none">
       {tone !== "none" && (
-        <div className={cx("form-status", tone === "error" && "is-error")}>
+        <div className={cx("form-status", tone === "error" && "is-error", tone === "pending" && "is-pending")}>
           <p className="subheading">{title}</p>
           <p>{children}</p>
         </div>
