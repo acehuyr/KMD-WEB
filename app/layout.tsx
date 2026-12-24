@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Marcellus, Mulish } from "next/font/google";
-import Script from "next/script";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
@@ -60,8 +59,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // suppressHydrationWarning: the inline script adds the "js" class before React hydrates.
     <html lang="en" className={`${marcellus.variable} ${mulish.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
-        {/* Reveal animations only hide content once this class is set, so the page reads fine without scripts. */}
-        <Script id="js-class" strategy="beforeInteractive">{"document.documentElement.classList.add('js')"}</Script>
+        {/* Animated layouts apply only once this class is set, so the page reads fine without scripts. A plain
+            inline script, because next/script would run it after the first paint and the page would shift. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <a href="#main-content" className="skip-link">Skip to content</a>
         <Header />
         <main id="main-content" className="flex-1">{children}</main>

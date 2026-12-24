@@ -5,8 +5,8 @@ import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { FinalCta } from "@/components/home/FinalCta";
 import { Hero } from "@/components/home/Hero";
 import { Philosophy } from "@/components/home/Philosophy";
-import { PhotoBoard } from "@/components/home/PhotoBoard";
 import { Process } from "@/components/home/Process";
+import { RoomWalk } from "@/components/home/RoomWalk";
 import { Services } from "@/components/home/Services";
 import { Testimonials } from "@/components/home/Testimonials";
 
@@ -14,8 +14,8 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /**
  * The homepage. Each screen draws its photographs from one tone family:
- * the hero from stone and brass, Selected work from warm timber, the photo
- * board from daylight and white marble. No photograph appears twice.
+ * the hero from stone and brass, Selected work from warm timber, the
+ * walk past seven rooms from daylight and white marble. No photograph appears twice.
  */
 export default function Home() {
   return (
@@ -23,7 +23,7 @@ export default function Home() {
       <Hero />
       <About />
       <FeaturedProjects />
-      <PhotoBoard />
+      <RoomWalk />
       <Services />
       <Process />
       <Philosophy />
