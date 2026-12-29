@@ -8,6 +8,8 @@ export type SiteContact = {
   officeLines: string[];
   /** Single-line form, for meta tags. */
   addressSingleLine: string;
+  /** The same address in parts, for search engines (lib/structured-data.ts). */
+  postalAddress: { streetAddress: string; addressLocality: string; addressCountry: string };
   /** wa.me expects digits only (no "+"). See the note below. */
   whatsappNumber: string;
 };
@@ -38,6 +40,12 @@ export const SITE_CONTACT: SiteContact = {
   officeLines: OFFICE_LINES,
   addressSingleLine:
     "KMD Interiors Pvt. Ltd., Office No. 23, I Wing, Rizvi Park, Khira Nagar, Santacruz West, Mumbai",
+  // No PIN code is published on the site. [CONFIRM: PIN code], then add it to OFFICE_LINES and here as postalCode.
+  postalAddress: {
+    streetAddress: "Office No. 23, I Wing, Rizvi Park, Khira Nagar, Santacruz West",
+    addressLocality: "Mumbai",
+    addressCountry: "IN",
+  },
   whatsappNumber: "918620920489",
 };
 

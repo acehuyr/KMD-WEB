@@ -206,6 +206,7 @@ button.nav-link { font: inherit; font-size: 16px; }
 .service.is-active h3 { color: var(--brass); }
 .service p { margin-top: 12px; }
 .service-tags { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 16px; font-size: 15px; color: rgb(255 255 255 / .78); }
+.service-more { display: inline-block; margin-top: 18px; }
 .services-cta { margin-top: 36px; }
 .service-photo { display: none; }
 @media (min-width: 768px) { .services-grid > :first-child { position: sticky; top: 128px; } }
@@ -216,6 +217,35 @@ button.nav-link { font: inherit; font-size: 16px; }
   .service.is-active h3 { color: inherit; }
   .service-photo { display: block; margin-bottom: 20px; }
   .services-cta { margin-top: 0; }
+}
+
+/* A service's own page (app/services/[slug]/page.tsx) */
+.crumbs ol { display: flex; flex-wrap: wrap; margin-bottom: 28px; }
+.crumbs li + li::before { content: "/"; margin-inline: 12px; color: var(--bronze); }
+.crumbs a { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 5px; transition: color .25s, text-decoration-color .25s; }
+.crumbs a:hover { color: var(--bronze); text-decoration-color: currentColor; }
+.trade-head .lede { max-width: 44rem; }
+.trade-lead .photo-frame { aspect-ratio: 16 / 9; }
+.trade-scope { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 48px 9%; align-items: start; }
+.trade-list { margin-top: clamp(28px, 3vw, 44px); border-top: 1px solid var(--ink); }
+.trade-list div { padding-block: 20px; border-bottom: 1px solid var(--rule); }
+.trade-list dd { margin-top: 6px; color: var(--ink-soft); max-width: 40rem; }
+.trade-scope .text-link { display: inline-block; margin-top: 28px; }
+.trade-questions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px 9%; align-items: start; border-top: 1px solid var(--rule); }
+.trade-questions article + article { margin-top: clamp(32px, 3.4vw, 48px); }
+.trade-questions article p { margin-top: 10px; }
+.trade-more { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 24px 6%; }
+.trade-more li + li { margin-top: clamp(28px, 3vw, 44px); }
+.trade-more a { font-family: var(--font-serif); font-size: clamp(26px, 3.4vw, 50px); line-height: 1.2; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgb(255 255 255 / .3); text-underline-offset: .16em; transition: color .25s, text-decoration-color .25s; }
+.trade-more a:hover { color: var(--brass); text-decoration-color: currentColor; }
+.trade-more li p { margin-top: 12px; }
+.projects-services { margin-top: 16px; }
+@media (min-width: 768px) { .trade-scope figure, .trade-questions .heading { position: sticky; top: 128px; } }
+@media (max-width: 767px) {
+  .trade-lead .photo-frame { aspect-ratio: 4 / 3; }
+  .trade-scope, .trade-questions, .trade-more { grid-template-columns: minmax(0, 1fr); }
+  /* The list is the answer people came for, so on a phone it goes before the photograph. */
+  .trade-scope figure { order: 1; }
 }
 
 /* Process (components/home/Process.tsx) */

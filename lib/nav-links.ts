@@ -1,3 +1,5 @@
+import { SERVICES } from "@/content/services";
+
 export type NavLink = {
   label: string;
   href: string;
@@ -6,10 +8,10 @@ export type NavLink = {
 /**
  * Primary site navigation.
  *
- * Services, Expertise and Process are homepage sections rather than
- * standalone routes, so they link to anchors on `/`. They previously
- * pointed at `/services`, `/expertise`, `/process` and `/clients`, none
- * of which exist — every one of those was a 404 from the main nav.
+ * Services and Process are homepage sections, so they link to anchors on
+ * `/`. Each service also has its own page, linked from that section and
+ * from the footer. The bare
+ * `/services` and `/process` addresses redirect there (next.config.ts).
  *
  * Clients has been dropped from the nav entirely: that section only
  * renders once a verified client list exists (see content/clients.ts),
@@ -25,7 +27,7 @@ export const NAV_LINKS: NavLink[] = [
 /** Shorter link set for the footer. */
 export const FOOTER_LINKS: NavLink[] = [
   { label: "Projects", href: "/projects" },
-  { label: "Services", href: "/#services" },
+  ...SERVICES.map((service) => ({ label: service.name, href: `/services/${service.slug}` })),
   { label: "Process", href: "/#process" },
   { label: "About", href: "/about" },
   { label: "Careers", href: "/careers" },

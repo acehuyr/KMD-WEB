@@ -22,6 +22,7 @@ human decision are all in [`../MIGRATION-NOTES.md`](../MIGRATION-NOTES.md).
 | `projects.ts` | `GALLERY`, `GALLERY_CATEGORIES`, `getPhoto()` | 46 photographs in six categories (website + 2026 company profile). A gallery, not named projects — see below |
 | `case-studies.ts` | `CASE_STUDIES`, `getCaseStudy()` | Empty — no real project details exist to publish |
 | `services.ts` | `SERVICES` | Real — KMD's actual three services |
+| `service-pages.ts` | `getServicePage()` | Text of the three service pages (`/services/...`): what each includes, and questions with short answers |
 | `expertise.ts` | `SECTORS` | Real — the 6 sectors from the profile |
 | `process.ts` | `PROCESS` | Real — the 6 stages from the profile |
 | `team.ts` | `TEAM` | Real — 3 entries, names and roles as published |
@@ -52,6 +53,10 @@ matches the exported type.
   Both appear on the About page.
 - **Update a service, capability, sector or process stage** — edit
   `services.ts`, `expertise.ts` or `process.ts`.
+- **Add a question to a service page** — edit `service-pages.ts`. Put the
+  answer in the first sentence, name KMD in it, and write only what KMD
+  can stand behind. Ask a different question on each page rather than
+  repeating one.
 - **Add/edit a testimonial** — edit `TESTIMONIALS` (`testimonials.ts`).
   `detail` is optional; leave it off unless the quote itself names the
   space.
@@ -62,8 +67,19 @@ matches the exported type.
   Careers page switches from the "we're always interested…" empty state to
   a real listing once `OPENINGS.length > 0`.
 - **Update phone/email/address** — edit the single `SITE_CONTACT` record
-  in `contact.ts`. It's read by the Contact page, Footer and mobile nav —
-  one edit updates all of them.
+  in `contact.ts`. It's read by the Contact page, Footer, mobile nav and
+  the labels for search engines — one edit updates all of them. The
+  address appears there twice: as display lines and in parts
+  (`postalAddress`). Change both.
+
+## Labels for search engines
+
+`lib/structured-data.ts` turns this content into JSON-LD, the labels that
+tell Google and other search tools what the business and each page are. It
+repeats only what a visitor can read on the page. It has no ratings or
+reviews: Google does not accept a business marking up its own
+testimonials. Once KMD's official profiles are confirmed (Instagram,
+LinkedIn and so on), link them in the footer and add them as `sameAs`.
 
 ## Privacy policy
 
