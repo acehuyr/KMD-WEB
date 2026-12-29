@@ -5,7 +5,9 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Opening } from "@/components/motion/Opening";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/lib/page-metadata";
+import { businessGraph } from "@/lib/structured-data";
 import "./globals.css";
 
 // Chosen by the client from three previews: Marcellus, lettering based on
@@ -77,6 +79,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main id="main-content" className="flex-1">{children}</main>
         <Footer />
+        <JsonLd data={businessGraph()} />
         <SmoothScroll />
       </body>
     </html>

@@ -47,6 +47,7 @@ export function Services() {
               <ul className="service-tags" aria-label={`${service.title} includes`}>
                 {service.capabilities.map((capability) => <li key={capability}>{capability}</li>)}
               </ul>
+              <Link href={`/services/${service.slug}`} className="text-link service-more">More about {service.name.toLowerCase()}</Link>
             </article>
           ))}
           <Link href="/contact" className="button services-cta">Talk to us about your project</Link>

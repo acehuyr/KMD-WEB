@@ -6,7 +6,9 @@ import { SECTORS } from "@/content/expertise";
 import { getPhoto } from "@/content/projects";
 import { TEAM } from "@/content/team";
 import { SplitWords } from "@/components/motion/SplitWords";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/page-metadata";
+import { teamGraph } from "@/lib/structured-data";
 
 const DESCRIPTION =
   "KMD Interiors Pvt. Ltd. is a Mumbai interior contracting firm with its own 14,000 sq ft factory, delivering luxury residences, offices and hospitality interiors for over 11 years.";
@@ -66,6 +68,7 @@ export default function AboutPage() {
       </section>
 
       <FinalCta />
+      <JsonLd data={teamGraph()} />
     </>
   );
 }
